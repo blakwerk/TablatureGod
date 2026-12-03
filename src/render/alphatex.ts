@@ -112,7 +112,8 @@ export function buildAlphaTex(input: RenderInput): RenderOutput {
     let ringing: { notes: Note[]; until: number } | null = null;
     let prevSig = '';
     const noteText = (n: Note, tie: boolean): string => {
-      if (track.kind === 'score') return tie ? '-' : pitchName(n.pitch);
+      // A bare '-' is a fretted tie; alphaTab rejects it on a pitched staff (AT218), so pitched ties use the {t} effect.
+      if (track.kind === 'score') return tie ? `${pitchName(n.pitch)}{t}` : pitchName(n.pitch);
       const p = track.positions?.[n.id];
       if (!p) return '';
       const s = instrument.strings - p.string;

@@ -10,6 +10,7 @@ export interface PlayerCallbacks {
   onState?: (playing: boolean) => void;
   onPosition?: (currentMs: number, endMs: number, tick: number) => void;
   onRange?: (range: { startTick: number; endTick: number } | null) => void;
+  onError?: (message: string) => void;
 }
 
 /** alphaTab measures score time in its own MIDI ticks: 960 per quarter note. */
@@ -37,6 +38,7 @@ export class TabPlayer {
       },
     } as never);
     this.api.renderFinished.on(() => cb.onRendered?.());
+    this.api.error.on((e) => cb.onError?.(e instanceof Error ? e.message : String(e)));
     this.api.playerReady.on(() => {
       this.ready = true;
       cb.onReady?.();
