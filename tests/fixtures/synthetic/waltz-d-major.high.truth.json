@@ -1,0 +1,1590 @@
+{
+ "name": "waltz-d-major",
+ "noise": "high",
+ "key": {
+  "tonic": 2,
+  "mode": "major"
+ },
+ "chordsPerBeat": [
+  {
+   "tick": 0,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 480,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 960,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 1440,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 1920,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 2400,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 2880,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 3360,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 3840,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 4320,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 4800,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 5280,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 5760,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 6240,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 6720,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 7200,
+   "root": 11,
+   "quality": "min"
+  },
+  {
+   "tick": 7680,
+   "root": 11,
+   "quality": "min"
+  },
+  {
+   "tick": 8160,
+   "root": 11,
+   "quality": "min"
+  },
+  {
+   "tick": 8640,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 9120,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 9600,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 10080,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 10560,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 11040,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 11520,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 12000,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 12480,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 12960,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 13440,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 13920,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 14400,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 14880,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 15360,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 15840,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 16320,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 16800,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 17280,
+   "root": 11,
+   "quality": "min"
+  },
+  {
+   "tick": 17760,
+   "root": 11,
+   "quality": "min"
+  },
+  {
+   "tick": 18240,
+   "root": 11,
+   "quality": "min"
+  },
+  {
+   "tick": 18720,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 19200,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 19680,
+   "root": 7,
+   "quality": "maj"
+  },
+  {
+   "tick": 20160,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 20640,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 21120,
+   "root": 9,
+   "quality": "maj"
+  },
+  {
+   "tick": 21600,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 22080,
+   "root": 2,
+   "quality": "maj"
+  },
+  {
+   "tick": 22560,
+   "root": 2,
+   "quality": "maj"
+  }
+ ],
+ "notes": {
+  "n0": {
+   "label": "rhythm",
+   "gridOnset": 0,
+   "eventKey": "w0",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n1": {
+   "label": "rhythm",
+   "gridOnset": 480,
+   "eventKey": "r480",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n2": {
+   "label": "rhythm",
+   "gridOnset": 480,
+   "eventKey": "r480",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n3": {
+   "label": "rhythm",
+   "gridOnset": 480,
+   "eventKey": "r480",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n4": {
+   "label": "rhythm",
+   "gridOnset": 960,
+   "eventKey": "r960",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n5": {
+   "label": "rhythm",
+   "gridOnset": 960,
+   "eventKey": "r960",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n6": {
+   "label": "rhythm",
+   "gridOnset": 960,
+   "eventKey": "r960",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n7": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 60
+  },
+  "n8": {
+   "label": "rhythm",
+   "gridOnset": 1440,
+   "eventKey": "w1440",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n9": {
+   "label": "rhythm",
+   "gridOnset": 1920,
+   "eventKey": "r1920",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n10": {
+   "label": "rhythm",
+   "gridOnset": 1920,
+   "eventKey": "r1920",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n11": {
+   "label": "rhythm",
+   "gridOnset": 1920,
+   "eventKey": "r1920",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n12": {
+   "label": "rhythm",
+   "gridOnset": 2400,
+   "eventKey": "r2400",
+   "octaveError": true,
+   "truePitch": 62
+  },
+  "n13": {
+   "label": "rhythm",
+   "gridOnset": 2400,
+   "eventKey": "r2400",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n14": {
+   "label": "rhythm",
+   "gridOnset": 2400,
+   "eventKey": "r2400",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n15": {
+   "label": "rhythm",
+   "gridOnset": 2880,
+   "eventKey": "w2880",
+   "octaveError": false,
+   "truePitch": 43
+  },
+  "n16": {
+   "label": "rhythm",
+   "gridOnset": 3360,
+   "eventKey": "r3360",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n17": {
+   "label": "rhythm",
+   "gridOnset": 3360,
+   "eventKey": "r3360",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n18": {
+   "label": "rhythm",
+   "gridOnset": 3360,
+   "eventKey": "r3360",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n19": {
+   "label": "rhythm",
+   "gridOnset": 3360,
+   "eventKey": "r3360",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n20": {
+   "label": "rhythm",
+   "gridOnset": 3360,
+   "eventKey": "r3360",
+   "octaveError": true,
+   "truePitch": 47
+  },
+  "n21": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 85
+  },
+  "n22": {
+   "label": "rhythm",
+   "gridOnset": 3840,
+   "eventKey": "r3840",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n23": {
+   "label": "rhythm",
+   "gridOnset": 3840,
+   "eventKey": "r3840",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n24": {
+   "label": "rhythm",
+   "gridOnset": 3840,
+   "eventKey": "r3840",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n25": {
+   "label": "rhythm",
+   "gridOnset": 3840,
+   "eventKey": "r3840",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n26": {
+   "label": "rhythm",
+   "gridOnset": 3840,
+   "eventKey": "r3840",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n27": {
+   "label": "rhythm",
+   "gridOnset": 4320,
+   "eventKey": "w4320",
+   "octaveError": false,
+   "truePitch": 45
+  },
+  "n28": {
+   "label": "rhythm",
+   "gridOnset": 4800,
+   "eventKey": "r4800",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n29": {
+   "label": "rhythm",
+   "gridOnset": 4800,
+   "eventKey": "r4800",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n30": {
+   "label": "rhythm",
+   "gridOnset": 4800,
+   "eventKey": "r4800",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n31": {
+   "label": "rhythm",
+   "gridOnset": 4800,
+   "eventKey": "r4800",
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n32": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 51
+  },
+  "n33": {
+   "label": "rhythm",
+   "gridOnset": 5280,
+   "eventKey": "r5280",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n34": {
+   "label": "rhythm",
+   "gridOnset": 5280,
+   "eventKey": "r5280",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n35": {
+   "label": "rhythm",
+   "gridOnset": 5280,
+   "eventKey": "r5280",
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n36": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 70
+  },
+  "n37": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n38": {
+   "label": "lead",
+   "gridOnset": 5760,
+   "eventKey": "l5760",
+   "octaveError": false,
+   "truePitch": 74
+  },
+  "n39": {
+   "label": "rhythm",
+   "gridOnset": 5760,
+   "eventKey": "w5760",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n40": {
+   "label": "lead",
+   "gridOnset": 6000,
+   "eventKey": "l6000",
+   "octaveError": false,
+   "truePitch": 71
+  },
+  "n41": {
+   "label": "rhythm",
+   "gridOnset": 6240,
+   "eventKey": "r6240",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n42": {
+   "label": "lead",
+   "gridOnset": 6240,
+   "eventKey": "l6240",
+   "octaveError": false,
+   "truePitch": 74
+  },
+  "n43": {
+   "label": "rhythm",
+   "gridOnset": 6240,
+   "eventKey": "r6240",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n44": {
+   "label": "rhythm",
+   "gridOnset": 6240,
+   "eventKey": "r6240",
+   "octaveError": true,
+   "truePitch": 66
+  },
+  "n45": {
+   "label": "lead",
+   "gridOnset": 6480,
+   "eventKey": "l6480",
+   "octaveError": false,
+   "truePitch": 71
+  },
+  "n46": {
+   "label": "lead",
+   "gridOnset": 6720,
+   "eventKey": "l6720",
+   "octaveError": false,
+   "truePitch": 69
+  },
+  "n47": {
+   "label": "rhythm",
+   "gridOnset": 6720,
+   "eventKey": "r6720",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n48": {
+   "label": "rhythm",
+   "gridOnset": 6720,
+   "eventKey": "r6720",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n49": {
+   "label": "rhythm",
+   "gridOnset": 6720,
+   "eventKey": "r6720",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n50": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 60
+  },
+  "n51": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 70
+  },
+  "n52": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 56
+  },
+  "n53": {
+   "label": "rhythm",
+   "gridOnset": 7680,
+   "eventKey": "r7680",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n54": {
+   "label": "rhythm",
+   "gridOnset": 7680,
+   "eventKey": "r7680",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n55": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 49
+  },
+  "n56": {
+   "label": "rhythm",
+   "gridOnset": 7680,
+   "eventKey": "r7680",
+   "octaveError": true,
+   "truePitch": 54
+  },
+  "n57": {
+   "label": "rhythm",
+   "gridOnset": 7680,
+   "eventKey": "r7680",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n58": {
+   "label": "lead",
+   "gridOnset": 7680,
+   "eventKey": "l7680",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n59": {
+   "label": "lead",
+   "gridOnset": 7920,
+   "eventKey": "l7920",
+   "octaveError": false,
+   "truePitch": 69
+  },
+  "n60": {
+   "label": "rhythm",
+   "gridOnset": 8160,
+   "eventKey": "r8160",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n61": {
+   "label": "rhythm",
+   "gridOnset": 8160,
+   "eventKey": "r8160",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n62": {
+   "label": "lead",
+   "gridOnset": 8160,
+   "eventKey": "l8160",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n63": {
+   "label": "rhythm",
+   "gridOnset": 8160,
+   "eventKey": "r8160",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n64": {
+   "label": "rhythm",
+   "gridOnset": 8160,
+   "eventKey": "r8160",
+   "octaveError": false,
+   "truePitch": 54
+  },
+  "n65": {
+   "label": "rhythm",
+   "gridOnset": 8640,
+   "eventKey": "w8640",
+   "octaveError": false,
+   "truePitch": 43
+  },
+  "n66": {
+   "label": "lead",
+   "gridOnset": 8640,
+   "eventKey": "l8640",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n67": {
+   "label": "lead",
+   "gridOnset": 8880,
+   "eventKey": "l8880",
+   "octaveError": false,
+   "truePitch": 69
+  },
+  "n68": {
+   "label": "rhythm",
+   "gridOnset": 9120,
+   "eventKey": "r9120",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n69": {
+   "label": "rhythm",
+   "gridOnset": 9120,
+   "eventKey": "r9120",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n70": {
+   "label": "rhythm",
+   "gridOnset": 9120,
+   "eventKey": "r9120",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n71": {
+   "label": "rhythm",
+   "gridOnset": 9120,
+   "eventKey": "r9120",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n72": {
+   "label": "rhythm",
+   "gridOnset": 9120,
+   "eventKey": "r9120",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n73": {
+   "label": "lead",
+   "gridOnset": 9600,
+   "eventKey": "l9600",
+   "octaveError": false,
+   "truePitch": 71
+  },
+  "n74": {
+   "label": "rhythm",
+   "gridOnset": 9600,
+   "eventKey": "r9600",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n75": {
+   "label": "rhythm",
+   "gridOnset": 9600,
+   "eventKey": "r9600",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n76": {
+   "label": "rhythm",
+   "gridOnset": 9600,
+   "eventKey": "r9600",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n77": {
+   "label": "rhythm",
+   "gridOnset": 9600,
+   "eventKey": "r9600",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n78": {
+   "label": "rhythm",
+   "gridOnset": 9600,
+   "eventKey": "r9600",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n79": {
+   "label": "lead",
+   "gridOnset": 10080,
+   "eventKey": "l10080",
+   "octaveError": false,
+   "truePitch": 73
+  },
+  "n80": {
+   "label": "rhythm",
+   "gridOnset": 10560,
+   "eventKey": "r10560",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n81": {
+   "label": "rhythm",
+   "gridOnset": 10560,
+   "eventKey": "r10560",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n82": {
+   "label": "lead",
+   "gridOnset": 10560,
+   "eventKey": "l10560",
+   "octaveError": false,
+   "truePitch": 69
+  },
+  "n83": {
+   "label": "rhythm",
+   "gridOnset": 10560,
+   "eventKey": "r10560",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n84": {
+   "label": "rhythm",
+   "gridOnset": 10560,
+   "eventKey": "r10560",
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n85": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n86": {
+   "label": "rhythm",
+   "gridOnset": 11040,
+   "eventKey": "r11040",
+   "octaveError": true,
+   "truePitch": 64
+  },
+  "n87": {
+   "label": "rhythm",
+   "gridOnset": 11040,
+   "eventKey": "r11040",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n88": {
+   "label": "lead",
+   "gridOnset": 11040,
+   "eventKey": "l11040",
+   "octaveError": false,
+   "truePitch": 73
+  },
+  "n89": {
+   "label": "rhythm",
+   "gridOnset": 11040,
+   "eventKey": "r11040",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n90": {
+   "label": "rhythm",
+   "gridOnset": 11040,
+   "eventKey": "r11040",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n91": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n92": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 56
+  },
+  "n93": {
+   "label": "lead",
+   "gridOnset": 11520,
+   "eventKey": "l11520",
+   "octaveError": false,
+   "truePitch": 74
+  },
+  "n94": {
+   "label": "rhythm",
+   "gridOnset": 11520,
+   "eventKey": "w11520",
+   "octaveError": true,
+   "truePitch": 50
+  },
+  "n95": {
+   "label": "rhythm",
+   "gridOnset": 12000,
+   "eventKey": "r12000",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n96": {
+   "label": "rhythm",
+   "gridOnset": 12000,
+   "eventKey": "r12000",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n97": {
+   "label": "rhythm",
+   "gridOnset": 12000,
+   "eventKey": "r12000",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n98": {
+   "label": "lead",
+   "gridOnset": 12480,
+   "eventKey": "l12480",
+   "octaveError": false,
+   "truePitch": 78
+  },
+  "n99": {
+   "label": "rhythm",
+   "gridOnset": 12480,
+   "eventKey": "r12480",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n100": {
+   "label": "rhythm",
+   "gridOnset": 12480,
+   "eventKey": "r12480",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n101": {
+   "label": "rhythm",
+   "gridOnset": 12480,
+   "eventKey": "r12480",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n102": {
+   "label": "lead",
+   "gridOnset": 12720,
+   "eventKey": "l12720",
+   "octaveError": false,
+   "truePitch": 79
+  },
+  "n103": {
+   "label": "rhythm",
+   "gridOnset": 12960,
+   "eventKey": "w12960",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n104": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 75
+  },
+  "n105": {
+   "label": "lead",
+   "gridOnset": 13440,
+   "eventKey": "l13440",
+   "octaveError": false,
+   "truePitch": 81
+  },
+  "n106": {
+   "label": "rhythm",
+   "gridOnset": 13440,
+   "eventKey": "r13440",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n107": {
+   "label": "rhythm",
+   "gridOnset": 13440,
+   "eventKey": "r13440",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n108": {
+   "label": "rhythm",
+   "gridOnset": 13440,
+   "eventKey": "r13440",
+   "octaveError": true,
+   "truePitch": 66
+  },
+  "n109": {
+   "label": "rhythm",
+   "gridOnset": 13920,
+   "eventKey": "r13920",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n110": {
+   "label": "lead",
+   "gridOnset": 13920,
+   "eventKey": "l13920",
+   "octaveError": false,
+   "truePitch": 78
+  },
+  "n111": {
+   "label": "rhythm",
+   "gridOnset": 13920,
+   "eventKey": "r13920",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n112": {
+   "label": "rhythm",
+   "gridOnset": 13920,
+   "eventKey": "r13920",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n113": {
+   "label": "rhythm",
+   "gridOnset": 14400,
+   "eventKey": "w14400",
+   "octaveError": false,
+   "truePitch": 43
+  },
+  "n114": {
+   "label": "lead",
+   "gridOnset": 14640,
+   "eventKey": "l14640",
+   "octaveError": false,
+   "truePitch": 78
+  },
+  "n115": {
+   "label": "rhythm",
+   "gridOnset": 14880,
+   "eventKey": "r14880",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n116": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n117": {
+   "label": "rhythm",
+   "gridOnset": 14880,
+   "eventKey": "r14880",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n118": {
+   "label": "rhythm",
+   "gridOnset": 14880,
+   "eventKey": "r14880",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n119": {
+   "label": "rhythm",
+   "gridOnset": 14880,
+   "eventKey": "r14880",
+   "octaveError": true,
+   "truePitch": 67
+  },
+  "n120": {
+   "label": "lead",
+   "gridOnset": 14880,
+   "eventKey": "l14880",
+   "octaveError": false,
+   "truePitch": 79
+  },
+  "n121": {
+   "label": "rhythm",
+   "gridOnset": 14880,
+   "eventKey": "r14880",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n122": {
+   "label": "rhythm",
+   "gridOnset": 15360,
+   "eventKey": "r15360",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n123": {
+   "label": "rhythm",
+   "gridOnset": 15360,
+   "eventKey": "r15360",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n124": {
+   "label": "lead",
+   "gridOnset": 15360,
+   "eventKey": "l15360",
+   "octaveError": false,
+   "truePitch": 83
+  },
+  "n125": {
+   "label": "rhythm",
+   "gridOnset": 15360,
+   "eventKey": "r15360",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n126": {
+   "label": "rhythm",
+   "gridOnset": 15360,
+   "eventKey": "r15360",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n127": {
+   "label": "rhythm",
+   "gridOnset": 15840,
+   "eventKey": "w15840",
+   "octaveError": false,
+   "truePitch": 45
+  },
+  "n128": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 79
+  },
+  "n129": {
+   "label": "lead",
+   "gridOnset": 16320,
+   "eventKey": "l16320",
+   "octaveError": false,
+   "truePitch": 85
+  },
+  "n130": {
+   "label": "rhythm",
+   "gridOnset": 16320,
+   "eventKey": "r16320",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n131": {
+   "label": "rhythm",
+   "gridOnset": 16320,
+   "eventKey": "r16320",
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n132": {
+   "label": "lead",
+   "gridOnset": 16320,
+   "eventKey": "l16320",
+   "octaveError": false,
+   "truePitch": 81
+  },
+  "n133": {
+   "label": "rhythm",
+   "gridOnset": 16320,
+   "eventKey": "r16320",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n134": {
+   "label": "rhythm",
+   "gridOnset": 16320,
+   "eventKey": "r16320",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n135": {
+   "label": "lead",
+   "gridOnset": 16800,
+   "eventKey": "l16800",
+   "octaveError": false,
+   "truePitch": 81
+  },
+  "n136": {
+   "label": "rhythm",
+   "gridOnset": 16800,
+   "eventKey": "r16800",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n137": {
+   "label": "rhythm",
+   "gridOnset": 16800,
+   "eventKey": "r16800",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n138": {
+   "label": "rhythm",
+   "gridOnset": 16800,
+   "eventKey": "r16800",
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n139": {
+   "label": "rhythm",
+   "gridOnset": 16800,
+   "eventKey": "r16800",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n140": {
+   "label": "lead",
+   "gridOnset": 17280,
+   "eventKey": "l17280",
+   "octaveError": false,
+   "truePitch": 78
+  },
+  "n141": {
+   "label": "rhythm",
+   "gridOnset": 17280,
+   "eventKey": "w17280",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n142": {
+   "label": "rhythm",
+   "gridOnset": 17760,
+   "eventKey": "r17760",
+   "octaveError": false,
+   "truePitch": 54
+  },
+  "n143": {
+   "label": "rhythm",
+   "gridOnset": 17760,
+   "eventKey": "r17760",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n144": {
+   "label": "rhythm",
+   "gridOnset": 17760,
+   "eventKey": "r17760",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n145": {
+   "label": "rhythm",
+   "gridOnset": 17760,
+   "eventKey": "r17760",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n146": {
+   "label": "lead",
+   "gridOnset": 18000,
+   "eventKey": "l18000",
+   "octaveError": false,
+   "truePitch": 76
+  },
+  "n147": {
+   "label": "rhythm",
+   "gridOnset": 18240,
+   "eventKey": "r18240",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n148": {
+   "label": "rhythm",
+   "gridOnset": 18240,
+   "eventKey": "r18240",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n149": {
+   "label": "lead",
+   "gridOnset": 18240,
+   "eventKey": "l18240",
+   "octaveError": false,
+   "truePitch": 74
+  },
+  "n150": {
+   "label": "rhythm",
+   "gridOnset": 18240,
+   "eventKey": "r18240",
+   "octaveError": false,
+   "truePitch": 54
+  },
+  "n151": {
+   "label": "rhythm",
+   "gridOnset": 18240,
+   "eventKey": "r18240",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n152": {
+   "label": "lead",
+   "gridOnset": 18480,
+   "eventKey": "l18480",
+   "octaveError": false,
+   "truePitch": 76
+  },
+  "n153": {
+   "label": "lead",
+   "gridOnset": 18720,
+   "eventKey": "l18720",
+   "octaveError": false,
+   "truePitch": 76
+  },
+  "n154": {
+   "label": "lead",
+   "gridOnset": 18720,
+   "eventKey": "l18720",
+   "octaveError": false,
+   "truePitch": 79
+  },
+  "n155": {
+   "label": "rhythm",
+   "gridOnset": 18720,
+   "eventKey": "w18720",
+   "octaveError": false,
+   "truePitch": 43
+  },
+  "n156": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 73
+  },
+  "n157": {
+   "label": "rhythm",
+   "gridOnset": 19200,
+   "eventKey": "r19200",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n158": {
+   "label": "rhythm",
+   "gridOnset": 19200,
+   "eventKey": "r19200",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n159": {
+   "label": "lead",
+   "gridOnset": 19200,
+   "eventKey": "l19200",
+   "octaveError": false,
+   "truePitch": 83
+  },
+  "n160": {
+   "label": "rhythm",
+   "gridOnset": 19200,
+   "eventKey": "r19200",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n161": {
+   "label": "rhythm",
+   "gridOnset": 19200,
+   "eventKey": "r19200",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n162": {
+   "label": "rhythm",
+   "gridOnset": 19200,
+   "eventKey": "r19200",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n163": {
+   "label": "rhythm",
+   "gridOnset": 19680,
+   "eventKey": "r19680",
+   "octaveError": false,
+   "truePitch": 47
+  },
+  "n164": {
+   "label": "rhythm",
+   "gridOnset": 19680,
+   "eventKey": "r19680",
+   "octaveError": false,
+   "truePitch": 59
+  },
+  "n165": {
+   "label": "rhythm",
+   "gridOnset": 19680,
+   "eventKey": "r19680",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n166": {
+   "label": "rhythm",
+   "gridOnset": 19680,
+   "eventKey": "r19680",
+   "octaveError": false,
+   "truePitch": 55
+  },
+  "n167": {
+   "label": "rhythm",
+   "gridOnset": 19680,
+   "eventKey": "r19680",
+   "octaveError": false,
+   "truePitch": 67
+  },
+  "n168": {
+   "label": "lead",
+   "gridOnset": 20160,
+   "eventKey": "l20160",
+   "octaveError": false,
+   "truePitch": 85
+  },
+  "n169": {
+   "label": "rhythm",
+   "gridOnset": 20160,
+   "eventKey": "w20160",
+   "octaveError": false,
+   "truePitch": 45
+  },
+  "n170": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 85
+  },
+  "n171": {
+   "label": "rhythm",
+   "gridOnset": 20640,
+   "eventKey": "r20640",
+   "octaveError": true,
+   "truePitch": 64
+  },
+  "n172": {
+   "label": "rhythm",
+   "gridOnset": 20640,
+   "eventKey": "r20640",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n173": {
+   "label": "rhythm",
+   "gridOnset": 20640,
+   "eventKey": "r20640",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n174": {
+   "label": "rhythm",
+   "gridOnset": 20640,
+   "eventKey": "r20640",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n175": {
+   "label": "rhythm",
+   "gridOnset": 21120,
+   "eventKey": "r21120",
+   "octaveError": false,
+   "truePitch": 52
+  },
+  "n176": {
+   "label": "rhythm",
+   "gridOnset": 21120,
+   "eventKey": "r21120",
+   "octaveError": false,
+   "truePitch": 61
+  },
+  "n177": {
+   "label": "lead",
+   "gridOnset": 21120,
+   "eventKey": "l21120",
+   "octaveError": false,
+   "truePitch": 85
+  },
+  "n178": {
+   "label": "rhythm",
+   "gridOnset": 21120,
+   "eventKey": "r21120",
+   "octaveError": false,
+   "truePitch": 64
+  },
+  "n179": {
+   "label": "rhythm",
+   "gridOnset": 21120,
+   "eventKey": "r21120",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n180": {
+   "label": "rhythm",
+   "gridOnset": 21600,
+   "eventKey": "w21600",
+   "octaveError": false,
+   "truePitch": 50
+  },
+  "n181": {
+   "label": "noise",
+   "gridOnset": null,
+   "eventKey": null,
+   "octaveError": false,
+   "truePitch": 70
+  },
+  "n182": {
+   "label": "lead",
+   "gridOnset": 21840,
+   "eventKey": "l21840",
+   "octaveError": false,
+   "truePitch": 86
+  },
+  "n183": {
+   "label": "lead",
+   "gridOnset": 22080,
+   "eventKey": "l22080",
+   "octaveError": false,
+   "truePitch": 86
+  },
+  "n184": {
+   "label": "rhythm",
+   "gridOnset": 22080,
+   "eventKey": "r22080",
+   "octaveError": false,
+   "truePitch": 66
+  },
+  "n185": {
+   "label": "rhythm",
+   "gridOnset": 22080,
+   "eventKey": "r22080",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n186": {
+   "label": "rhythm",
+   "gridOnset": 22080,
+   "eventKey": "r22080",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n187": {
+   "label": "rhythm",
+   "gridOnset": 22560,
+   "eventKey": "r22560",
+   "octaveError": false,
+   "truePitch": 57
+  },
+  "n188": {
+   "label": "lead",
+   "gridOnset": 22560,
+   "eventKey": "l22560",
+   "octaveError": false,
+   "truePitch": 86
+  },
+  "n189": {
+   "label": "rhythm",
+   "gridOnset": 22560,
+   "eventKey": "r22560",
+   "octaveError": false,
+   "truePitch": 62
+  },
+  "n190": {
+   "label": "rhythm",
+   "gridOnset": 22560,
+   "eventKey": "r22560",
+   "octaveError": true,
+   "truePitch": 66
+  }
+ },
+ "droppedCount": 6
+}

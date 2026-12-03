@@ -1,0 +1,199 @@
+{
+ "weightsVersion": "hand-2",
+ "aggregateMacroF1": 0.9619,
+ "recorded": "2026-12-03",
+ "rows": [
+  {
+   "name": "pop-g-major.clean",
+   "rhythm": 0.9910269192422732,
+   "lead": 0.9090909090909091,
+   "macro": 0.9500589141665912,
+   "accuracy": 0.9836660617059891,
+   "notes": 551
+  },
+  {
+   "name": "pop-g-major.low",
+   "rhythm": 0.9908069458631257,
+   "lead": 0.9090909090909091,
+   "macro": 0.9499489274770174,
+   "accuracy": 0.9833024118738405,
+   "notes": 539
+  },
+  {
+   "name": "pop-g-major.medium",
+   "rhythm": 0.9873417721518988,
+   "lead": 0.8846153846153846,
+   "macro": 0.9359785783836416,
+   "accuracy": 0.9771863117870723,
+   "notes": 526
+  },
+  {
+   "name": "pop-g-major.high",
+   "rhythm": 0.9823788546255506,
+   "lead": 0.8431372549019608,
+   "macro": 0.9127580547637557,
+   "accuracy": 0.9683168316831683,
+   "notes": 505
+  },
+  {
+   "name": "rock-a-minor.clean",
+   "rhythm": 0.9909677419354839,
+   "lead": 0.9380530973451328,
+   "macro": 0.9645104196403083,
+   "accuracy": 0.9842342342342343,
+   "notes": 444
+  },
+  {
+   "name": "rock-a-minor.low",
+   "rhythm": 0.9909443725743855,
+   "lead": 0.9369369369369369,
+   "macro": 0.9639406547556613,
+   "accuracy": 0.9841628959276018,
+   "notes": 442
+  },
+  {
+   "name": "rock-a-minor.medium",
+   "rhythm": 0.9959839357429718,
+   "lead": 0.9734513274336283,
+   "macro": 0.9847176315883001,
+   "accuracy": 0.9930232558139535,
+   "notes": 430
+  },
+  {
+   "name": "rock-a-minor.high",
+   "rhythm": 0.9834710743801653,
+   "lead": 0.8867924528301887,
+   "macro": 0.935131763605177,
+   "accuracy": 0.9711538461538461,
+   "notes": 416
+  },
+  {
+   "name": "waltz-d-major.clean",
+   "rhythm": 0.9822064056939501,
+   "lead": 0.9315068493150684,
+   "macro": 0.9568566275045093,
+   "accuracy": 0.9717514124293786,
+   "notes": 177
+  },
+  {
+   "name": "waltz-d-major.low",
+   "rhythm": 0.9782608695652174,
+   "lead": 0.918918918918919,
+   "macro": 0.9485898942420682,
+   "accuracy": 0.9657142857142857,
+   "notes": 175
+  },
+  {
+   "name": "waltz-d-major.medium",
+   "rhythm": 0.9739776951672863,
+   "lead": 0.9014084507042254,
+   "macro": 0.9376930729357558,
+   "accuracy": 0.9588235294117647,
+   "notes": 170
+  },
+  {
+   "name": "waltz-d-major.high",
+   "rhythm": 0.9558823529411765,
+   "lead": 0.8125,
+   "macro": 0.8841911764705883,
+   "accuracy": 0.9285714285714286,
+   "notes": 168
+  },
+  {
+   "name": "ballad-e-minor-changes.clean",
+   "rhythm": 0.9880952380952381,
+   "lead": 0.9555555555555556,
+   "macro": 0.9718253968253969,
+   "accuracy": 0.9812206572769953,
+   "notes": 213
+  },
+  {
+   "name": "ballad-e-minor-changes.low",
+   "rhythm": 0.984984984984985,
+   "lead": 0.945054945054945,
+   "macro": 0.965019965019965,
+   "accuracy": 0.9764150943396226,
+   "notes": 212
+  },
+  {
+   "name": "ballad-e-minor-changes.medium",
+   "rhythm": 0.9846153846153847,
+   "lead": 0.9438202247191011,
+   "macro": 0.9642178046672429,
+   "accuracy": 0.9758454106280193,
+   "notes": 207
+  },
+  {
+   "name": "ballad-e-minor-changes.high",
+   "rhythm": 0.9841269841269841,
+   "lead": 0.9425287356321839,
+   "macro": 0.963327859879584,
+   "accuracy": 0.9751243781094527,
+   "notes": 201
+  },
+  {
+   "name": "arpeggio-c-major.clean",
+   "rhythm": 0.9961089494163424,
+   "lead": 0.9904761904761905,
+   "macro": 0.9932925699462665,
+   "accuracy": 0.994475138121547,
+   "notes": 181
+  },
+  {
+   "name": "arpeggio-c-major.low",
+   "rhythm": 0.9919354838709677,
+   "lead": 0.9811320754716981,
+   "macro": 0.9865337796713329,
+   "accuracy": 0.9887005649717514,
+   "notes": 177
+  },
+  {
+   "name": "arpeggio-c-major.medium",
+   "rhythm": 0.9877551020408163,
+   "lead": 0.9702970297029703,
+   "macro": 0.9790260658718932,
+   "accuracy": 0.9826589595375722,
+   "notes": 173
+  },
+  {
+   "name": "arpeggio-c-major.high",
+   "rhythm": 0.9873417721518988,
+   "lead": 0.9690721649484536,
+   "macro": 0.9782069685501762,
+   "accuracy": 0.9820359281437125,
+   "notes": 167
+  },
+  {
+   "name": "shuffle-e-major.clean",
+   "rhythm": 0.9982668977469671,
+   "lead": 0.990990990990991,
+   "macro": 0.9946289443689791,
+   "accuracy": 0.997093023255814,
+   "notes": 344
+  },
+  {
+   "name": "shuffle-e-major.low",
+   "rhythm": 0.9982486865148862,
+   "lead": 0.9908256880733946,
+   "macro": 0.9945371872941404,
+   "accuracy": 0.9970588235294118,
+   "notes": 340
+  },
+  {
+   "name": "shuffle-e-major.medium",
+   "rhythm": 0.99644128113879,
+   "lead": 0.9807692307692307,
+   "macro": 0.9886052559540104,
+   "accuracy": 0.993993993993994,
+   "notes": 333
+  },
+  {
+   "name": "shuffle-e-major.high",
+   "rhythm": 0.9944341372912802,
+   "lead": 0.970873786407767,
+   "macro": 0.9826539618495236,
+   "accuracy": 0.9906542056074766,
+   "notes": 321
+  }
+ ]
+}

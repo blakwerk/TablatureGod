@@ -1,0 +1,12 @@
+{
+  "version": "hand-2",
+  "weights": {
+    "polyphony": 3.5,
+    "register": 8.0,
+    "regularity": 1.4,
+    "articulation": 1.9,
+    "continuity": 1.0,
+    "intervalShape": 2.2
+  },
+  "bias": -11.2
+}
