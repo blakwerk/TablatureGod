@@ -53,3 +53,14 @@ Weights version `hand-2`. Notes removed by cleanup and spurious (noise) notes ar
 | shuffle-e-major.medium | 0.996 | 0.981 | 0.989 | 0.994 | 333 |
 | shuffle-e-major.high | 0.994 | 0.971 | 0.983 | 0.991 | 321 |
 | **Aggregate (mean macro F1)** | | | **0.962** | | |
+
+## Denoise stage 2: self-similarity versus SVD
+
+Over the low, medium and high noise fixtures. "Noise removed" counts spurious notes that survived the stage-1 hard filters; "real notes lost" counts true rhythm/lead notes removed by stage 2. Separation F1 is computed on the notes kept.
+
+| Filter | Noise removed | Real notes lost | Separation macro F1 |
+|---|---|---|---|
+| no filter | 0.0% | 0.0% | 0.959 |
+| self-similarity | 53.8% | 0.2% | 0.960 |
+| SVD (rhythm only) | 61.5% | 1.3% | 0.960 |
+| SVD (rhythm + lead) | 92.3% | 1.7% | 0.961 |

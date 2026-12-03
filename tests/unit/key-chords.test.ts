@@ -12,7 +12,7 @@ describe('key detection', () => {
     const got: string[][] = [];
     for (const f of allFixtures()) {
       const r = runPipeline(f.model, defaultSettings());
-      const top = detectKey(r.notes, defaults.key, { ppq: r.ppq });
+      const top = r.keyCandidates;
       expect(top.length).toBe(3);
       got.push([`${f.name}.${f.noise}`, keyName(top[0]), keyName(f.truth.key)]);
     }
@@ -27,7 +27,7 @@ describe('chord recognition', () => {
     const accs: [string, number, number][] = [];
     for (const f of allFixtures()) {
       const r = runPipeline(f.model, defaultSettings());
-      const chords = recognizeChords(r.notes, r.bars, defaults.chords);
+      const chords = r.chords;
       const acc = chordAccuracy(chords, f.truth.chordsPerBeat);
       rows.push(`${f.name}.${f.noise}: ${(acc * 100).toFixed(1)}%`);
       accs.push([`${f.name}.${f.noise}`, acc, f.noise === 'clean' ? 0.95 : 0.75]);

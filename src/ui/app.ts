@@ -5,7 +5,7 @@ import { buildAlphaTex, type BeatRef, type RenderTrack } from '../render/alphate
 import { TabPlayer, AT_PPQ } from '../playback/player';
 import { AnalysisClient } from '../workers/client';
 import { chordName, keyName, parsePitchName, parseTuning, pitchName, PITCH_NAMES, tuningText } from '../analysis/chords/names';
-import { defaults } from '../config';
+import { defaults, type PresetName, type SkillProfileName } from '../config';
 import type { Note, NoteModel, PartLabel, FretPosition } from '../types';
 import { fretOptions } from '../fingering/fingering';
 import type { PlaybackMode } from '../playback/player';
@@ -380,7 +380,16 @@ export class App {
 
   /** Bars flagged by feasibility checks, per track (filled in M4). */
   protected flaggedBars(): Map<number, Set<number>> {
-    return new Map();
+    const r = this.result;
+    const out = new Map<number, Set<number>>([
+      [0, new Set()],
+      [1, new Set()],
+    ]);
+    if (!r) return out;
+    const barOf = (t: number) => r.bars.findIndex((b) => b.startTick <= t && b.endTick > t);
+    for (const v of r.unresolved.rhythm) out.get(0)!.add(barOf(v.tick));
+    for (const v of r.unresolved.lead) out.get(1)!.add(barOf(v.tick));
+    return out;
   }
 
   private onRange(range: { startTick: number; endTick: number } | null) {
@@ -460,7 +469,7 @@ export class App {
     const openState = new Map<string, boolean>();
     side.querySelectorAll('details.panel').forEach((d) => openState.set(d.querySelector('summary')!.textContent!, (d as HTMLDetailsElement).open));
     const scrollTop = side.scrollTop;
-    side.innerHTML = `${this.separationPanel()}${this.instrumentPanel()}${this.keyPanel()}
+    side.innerHTML = `${this.separationPanel()}${this.playabilityPanel()}${this.instrumentPanel()}${this.keyPanel()}
       <details class="panel">
         <summary>Cleanup</summary>
         <div class="panel-body">
@@ -468,6 +477,9 @@ export class App {
           <label class="check"><input type="checkbox" data-filter="velocityFloor" ${d.velocityFloor.enabled ? 'checked' : ''}/> Remove quiet notes (velocity &lt; ${d.velocityFloor.value})</label>
           <label class="check"><input type="checkbox" data-filter="outOfRange" ${d.outOfRange.enabled ? 'checked' : ''}/> Fix out-of-range notes (octave fold)</label>
           <label class="check"><input type="checkbox" data-filter="mergeDuplicates" ${d.mergeDuplicates.enabled ? 'checked' : ''}/> Merge re-attacks within ${d.mergeDuplicates.windowMs} ms</label>
+          <label class="check"><input type="checkbox" data-stage2="selfSimilarity" ${s.denoise.stage2.selfSimilarity.enabled ? 'checked' : ''}/> Repetition filter: drop odd notes in repeated bars</label>
+          <label class="check"><input type="checkbox" data-stage2="svd" ${s.denoise.stage2.svd.enabled ? 'checked' : ''}/> SVD filter (experimental, rhythm part)</label>
+          <label class="check"><input type="checkbox" data-stage2="svdLead" ${s.denoise.stage2.svd.applyToLead ? 'checked' : ''}/> Also apply SVD to lead (protects long lines)</label>
           <div class="field"><label for="grid">Rhythm grid</label>
             <select id="grid">
               ${[
@@ -490,6 +502,15 @@ export class App {
         this.analyse();
       }),
     );
+    side.querySelectorAll<HTMLInputElement>('input[data-stage2]').forEach((cb) =>
+      cb.addEventListener('change', () => {
+        const st2 = s.denoise.stage2;
+        if (cb.dataset.stage2 === 'selfSimilarity') st2.selfSimilarity.enabled = cb.checked;
+        if (cb.dataset.stage2 === 'svd') st2.svd.enabled = cb.checked;
+        if (cb.dataset.stage2 === 'svdLead') st2.svd.applyToLead = cb.checked;
+        this.analyse();
+      }),
+    );
     ($('#grid', side) as HTMLSelectElement).addEventListener('change', (e) => {
       s.quantize.grids = (e.target as HTMLSelectElement).value.split(',');
       this.analyse();
@@ -497,6 +518,7 @@ export class App {
     this.bindInstrumentPanel(side);
     this.bindKeyPanel(side);
     this.bindSeparationPanel(side);
+    this.bindPlayabilityPanel(side);
     this.bindExtraPanels(side);
     side.querySelectorAll('details.panel').forEach((d) => {
       const v = openState.get(d.querySelector('summary')!.textContent!);
@@ -573,6 +595,86 @@ export class App {
         const sec = this.result!.separation.sections.find((x) => x.id === row.dataset.section)!;
         this.selection = { startBar: sec.startBar, endBar: sec.endBar };
         this.drawOverlay();
+      }),
+    );
+  }
+
+  private playabilityPanel(): string {
+    const r = this.result;
+    if (!r) return '';
+    const s = this.settings;
+    const presetNames: Record<PresetName, string> = { full: 'Full (everything, fixes only what is impossible)', playable: 'Playable (simplify until every check passes)', bareBones: 'Bare bones (beginner, chords and downbeats)' };
+    const flagged = [...r.unresolved.rhythm.map((v) => ({ v, part: 'rhythm' })), ...r.unresolved.lead.map((v) => ({ v, part: 'lead' }))];
+    const barOf = (t: number) => r.bars.findIndex((b) => b.startTick <= t && b.endTick > t);
+    const budgets = r.separation.sections
+      .map(
+        (sec) => `<label class="row" style="justify-content:space-between"><span>Bars ${sec.startBar + 1}–${sec.endBar + 1}</span>
+          <input type="range" min="0.2" max="1" step="0.05" value="${s.budgets[sec.id] ?? s.density}" data-budget="${sec.id}" aria-label="Note budget for bars ${sec.startBar + 1} to ${sec.endBar + 1}" /></label>`,
+      )
+      .join('');
+    return `
+      <details class="panel" open>
+        <summary>Playability</summary>
+        <div class="panel-body">
+          <div class="field"><label for="preset">Simplification</label>
+            <select id="preset">${(Object.keys(presetNames) as PresetName[]).map((p) => `<option value="${p}" ${s.preset === p ? 'selected' : ''}>${presetNames[p]}</option>`).join('')}</select></div>
+          <div class="field"><label for="profile">Skill profile</label>
+            <select id="profile">${(Object.keys(defaults.skillProfiles.profiles) as SkillProfileName[])
+              .map((p) => {
+                const pr = defaults.skillProfiles.profiles[p];
+                return `<option value="${p}" ${s.profile === p ? 'selected' : ''}>${p[0].toUpperCase() + p.slice(1)} (stretch ${pr.maxFretSpan}, ${pr.maxAttacksPerSec} notes/s)</option>`;
+              })
+              .join('')}</select></div>
+          <div class="field"><label for="density">Note density <span id="density-val">${Math.round(s.density * 100)}%</span></label>
+            <input type="range" id="density" min="0.2" max="1" step="0.05" value="${s.density}" /></div>
+          <details><summary class="hint" style="cursor:pointer">Per-section budget</summary><div class="sections" style="margin-top:6px">${budgets}</div></details>
+          <div class="field"><span class="field-label">Hard passages ${flagged.length ? `(${flagged.length})` : ''}</span>
+            ${
+              flagged.length
+                ? `<div class="flags-list">${flagged
+                    .map(({ v, part }) => `<button class="btn small" data-flag-bar="${barOf(v.tick)}">Bar ${barOf(v.tick) + 1} · ${part}: ${esc(v.detail)}</button>`)
+                    .join('')}</div>`
+                : '<span class="hint">None: every passage passes the checks for this profile.</span>'
+            }
+          </div>
+          <div class="hint">${Object.entries(r.removedBy)
+            .map(([k, v]) => `${k.replace(/_/g, ' ')} ${v}`)
+            .join(' · ')}</div>
+        </div>
+      </details>`;
+  }
+
+  private bindPlayabilityPanel(side: HTMLElement) {
+    if (!this.result) return;
+    const s = this.settings;
+    side.querySelector('#preset')?.addEventListener('change', (e) => {
+      s.preset = (e.target as HTMLSelectElement).value as PresetName;
+      s.profile = defaults.skillProfiles.presets[s.preset].profile;
+      this.analyse();
+    });
+    side.querySelector('#profile')?.addEventListener('change', (e) => {
+      s.profile = (e.target as HTMLSelectElement).value as SkillProfileName;
+      this.analyse();
+    });
+    const density = side.querySelector('#density') as HTMLInputElement | null;
+    density?.addEventListener('input', () => ($('#density-val', side).textContent = `${Math.round(Number(density.value) * 100)}%`));
+    density?.addEventListener('change', () => {
+      s.density = Number(density.value);
+      this.analyse();
+    });
+    side.querySelectorAll<HTMLInputElement>('input[data-budget]').forEach((el) =>
+      el.addEventListener('change', () => {
+        s.budgets[el.dataset.budget!] = Number(el.value);
+        this.analyse();
+      }),
+    );
+    side.querySelectorAll<HTMLButtonElement>('[data-flag-bar]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const bar = Number(b.dataset.flagBar);
+        this.selection = { startBar: bar, endBar: bar };
+        this.drawOverlay();
+        const el = this.root.querySelector('.overlay .sel') as HTMLElement | null;
+        el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
       }),
     );
   }

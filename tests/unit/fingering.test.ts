@@ -68,6 +68,12 @@ describe('fingering', () => {
     }
   });
 
+  it('keeps an open shape when the bass is played separately (boom-chick)', () => {
+    const ev = (id: string, t: number, ps: number[]): FingerEvent => ({ id, onsetTicks: t, notes: ps.map((p, i) => ({ id: `${id}-${i}`, pitch: p })) });
+    const r = solveFingering([ev('a', 0, [50]), ev('b', 480, [57, 62, 66])], defaultInstrument(), cfg, { ...opts, part: 'rhythm' });
+    expect(['b-0', 'b-1', 'b-2'].map((k) => r.positions[k].fret)).toEqual([2, 3, 2]);
+  });
+
   it('solves 1,000 events in under 500 ms', () => {
     const base = fixtureEvents('pop-g-major', 'medium');
     const events: FingerEvent[] = [];

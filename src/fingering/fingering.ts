@@ -59,12 +59,13 @@ function hasStandardIntervals(tuning: number[]): boolean {
   return tuning.length === 6 && tuning.every((p, i) => p - tuning[0] === STANDARD_INTERVALS[i]);
 }
 
-function matchesShape(strings: number[], relFrets: number[]): boolean {
+/** 1 for an open chord shape, `barreFactor` for a movable barre shape, 0 otherwise. */
+function shapeMatch(strings: number[], relFrets: number[], barreFactor: number): number {
   const fits = (shape: number[], offset: number) =>
     strings.every((s, i) => shape[s] >= 0 && shape[s] + offset === relFrets[i]);
-  if (OPEN_SHAPES.some((sh) => fits(sh, 0))) return true;
-  for (let n = 1; n <= 12; n++) if (BARRE_SHAPES.some((sh) => fits(sh, n))) return true;
-  return false;
+  if (OPEN_SHAPES.some((sh) => fits(sh, 0))) return 1;
+  for (let n = 1; n <= 12; n++) if (BARRE_SHAPES.some((sh) => fits(sh, n))) return barreFactor;
+  return 0;
 }
 
 export function fretOptions(pitch: number, inst: InstrumentConfig): FretPosition[] {
@@ -141,7 +142,7 @@ function staticCost(
   const openBonus = opts.part === 'lead' ? 0 : w.openStringBonus;
   let cost = spanCost + (w.highFret * high) / n - (openBonus * open) / n;
   if (countFretted) cost += w.lowPositionPreference * (sumFretted / countFretted);
-  if (shapes && n >= 3 && matchesShape(c.strings, c.frets.map((f) => f - inst.capo))) cost -= w.shapeBonus;
+  if (shapes && n >= 3) cost -= w.shapeBonus * shapeMatch(c.strings, c.frets.map((f) => f - inst.capo), w.barreShapeFactor);
   return cost;
 }
 

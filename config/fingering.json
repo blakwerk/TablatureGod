@@ -10,6 +10,7 @@
     "highFretFrom": 12,
     "openStringBonus": 0.3,
     "shapeBonus": 2.0,
-    "lowPositionPreference": 0.05
+    "lowPositionPreference": 0.05,
+    "barreShapeFactor": 0.5
   }
 }

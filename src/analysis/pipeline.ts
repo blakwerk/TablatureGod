@@ -1,13 +1,16 @@
 // The full analysis pipeline (roadmap 5, "Pipeline overview"). Pure and deterministic:
 // the same model and settings always produce the same result. Runs in a Web Worker in the app.
 import type { Bar, Chord, FretPosition, InstrumentConfig, KeyCandidate, Note, NoteEvent, NoteModel } from '../types';
-import { defaults, clone, type ChordConfig, type DenoiseConfig, type FingeringConfig, type KeyConfig, type QuantizeConfig, type SeparationConfig, type SeparationWeights, type SkillProfileName } from '../config';
+import { defaults, clone, type ChordConfig, type DenoiseConfig, type FingeringConfig, type KeyConfig, type QuantizeConfig, type SeparationConfig, type SeparationWeights, type PresetName, type SimplifyConfig, type SkillProfileName } from '../config';
 import { detectKey } from './key/key';
 import { recognizeChords } from './chords/chords';
 import { separate, type Corrections, type SeparationResult } from './separation/separate';
 import { applyHardFilters } from './denoise/hardFilters';
 import { quantize } from './quantize/quantize';
-import { solveFingering, type FingerEvent } from '../fingering/fingering';
+import { type FingerEvent } from '../fingering/fingering';
+import { selfSimilarityFilter, svdFilter } from './denoise/stage2';
+import { simplifyPart } from './simplify/simplify';
+import type { Violation } from './feasibility/feasibility';
 
 export interface PipelineSettings {
   instrument: InstrumentConfig;
@@ -24,6 +27,12 @@ export interface PipelineSettings {
   weights: SeparationWeights;
   /** User reassignments (noteId -> part); always override automatic labels. */
   corrections: Corrections;
+  preset: PresetName;
+  simplify: SimplifyConfig;
+  /** 0..1: fraction of removable notes to keep (1 = no extra thinning). */
+  density: number;
+  /** Per-section density override, keyed by section id. */
+  budgets: Record<string, number>;
 }
 
 export function defaultSettings(instrument?: InstrumentConfig): PipelineSettings {
@@ -40,6 +49,10 @@ export function defaultSettings(instrument?: InstrumentConfig): PipelineSettings
     separation: clone(defaults.separation),
     weights: clone(defaults.separationWeights),
     corrections: {},
+    preset: 'full',
+    simplify: clone(defaults.simplify),
+    density: 1,
+    budgets: {},
   };
 }
 
@@ -61,8 +74,12 @@ export interface PipelineResult {
   parts: { rhythm: string[]; lead: string[] };
   /** Chords recognized on the rhythm part (shown above the rhythm tab). */
   rhythmChords: Chord[];
-  /** Feasibility issues from fingering: events whose notes could not fit within the span limit. */
-  overSpan: string[];
+  /** Passages that are still hard to play after simplification (explicitly flagged as unresolvable). */
+  unresolved: { rhythm: Violation[]; lead: Violation[] };
+  /** Hard passages found before simplification. */
+  initialViolations: { rhythm: Violation[]; lead: Violation[] };
+  /** How many notes each stage removed. */
+  removedBy: Record<string, number>;
   timings: Record<string, number>;
 }
 
@@ -101,29 +118,65 @@ export function runPipeline(input: NoteModel, settings: PipelineSettings): Pipel
   lap('chords');
   const sep = separate({ notes: q.model.notes, events: q.events, bars: q.bars, ppq: q.model.ppq }, settings.separation, settings.weights, settings.corrections);
   lap('separation');
+  // Denoise stage 2 (optional, per part, subtractive).
+  const partOf = (n: Note) => sep.assignments[n.id]?.label;
+  const st2 = settings.denoise.stage2;
+  for (const part of ['rhythm', 'lead'] as const) {
+    const partNotes = q.model.notes.filter((n) => !n.removedBy && partOf(n) === part);
+    const removals = new Map<string, string>();
+    if (st2.selfSimilarity.enabled) for (const [id, r] of selfSimilarityFilter(partNotes, q.bars, q.model.ppq, st2.selfSimilarity)) removals.set(id, r);
+    if (st2.svd.enabled && (part === 'rhythm' || st2.svd.applyToLead)) {
+      const protectedIds = new Set<string>();
+      if (part === 'lead') {
+        for (const stream of sep.streams) {
+          const ns = stream.noteIds.map((id) => byId.get(id)!).filter(Boolean);
+          if (!ns.length) continue;
+          const span = ns[ns.length - 1].onsetTicks + ns[ns.length - 1].durationTicks - ns[0].onsetTicks;
+          if (span > st2.svd.protectStreamBeats * q.model.ppq) for (const n of ns) protectedIds.add(n.id);
+        }
+      }
+      for (const [id, r] of svdFilter(partNotes, q.bars, q.model.ppq, st2.svd, { protectedIds })) if (!removals.has(id)) removals.set(id, r);
+    }
+    for (const [id, r] of removals) byId.get(id)!.removedBy = r as Note['removedBy'];
+  }
+  lap('denoise2');
+
+  const activeIdsOf = (label: 'rhythm' | 'lead') => q.model.notes.filter((n) => !n.removedBy && partOf(n) === label).map((n) => n.id);
+  const rhythmBefore = new Set(activeIdsOf('rhythm'));
+  const rhythmChords = rhythmBefore.size ? recognizeChords(q.model.notes.filter((n) => rhythmBefore.has(n.id)), q.bars, settings.chords) : [];
+  lap('rhythmChords');
+
+  // Simplification + feasibility per part (fingering is solved inside, with the profile's limits).
+  const preset = defaults.skillProfiles.presets[settings.preset];
   const profile = defaults.skillProfiles.profiles[settings.profile];
   const positions: Record<string, FretPosition> = {};
-  const overSpan: string[] = [];
+  const unresolved = { rhythm: [] as Violation[], lead: [] as Violation[] };
+  const initialViolations = { rhythm: [] as Violation[], lead: [] as Violation[] };
   for (const part of ['rhythm', 'lead'] as const) {
-    const fing = solveFingering(
-      toFingerEvents(q.events, byId, (n) => sep.assignments[n.id]?.label === part),
-      settings.instrument,
-      settings.fingering,
-      { maxSpan: profile.maxFretSpan, part, ppq: q.model.ppq },
-    );
-    Object.assign(positions, fing.positions);
-    overSpan.push(...fing.overSpan.map((e) => `${part}:${e}`));
-    for (const id of fing.unplayable) {
-      const n = byId.get(id);
-      if (n && !n.removedBy) n.removedBy = 'no_string_available';
-    }
+    const res = simplifyPart({
+      part,
+      notes: q.model.notes.filter((n) => partOf(n) === part),
+      bars: q.bars,
+      sections: sep.sections,
+      chords: rhythmChords,
+      ppq: q.model.ppq,
+      tempoMap: q.model.tempoMap,
+      instrument: settings.instrument,
+      fingering: settings.fingering,
+      profile,
+      preset,
+      cfg: settings.simplify,
+      density: settings.density,
+      budgets: settings.budgets,
+    });
+    Object.assign(positions, res.positions);
+    unresolved[part] = res.unresolved;
+    initialViolations[part] = res.initial;
   }
-  lap('fingering');
-  const activeIds = (label: 'rhythm' | 'lead') => q.model.notes.filter((n) => !n.removedBy && sep.assignments[n.id]?.label === label).map((n) => n.id);
-  const parts = { rhythm: activeIds('rhythm'), lead: activeIds('lead') };
-  const rhythmSet = new Set(parts.rhythm);
-  const rhythmChords = parts.rhythm.length ? recognizeChords(q.model.notes.filter((n) => rhythmSet.has(n.id)), q.bars, settings.chords) : [];
-  lap('rhythmChords');
+  lap('simplify');
+  const parts = { rhythm: activeIdsOf('rhythm'), lead: activeIdsOf('lead') };
+  const removedBy: Record<string, number> = {};
+  for (const n of q.model.notes) if (n.removedBy) removedBy[n.removedBy] = (removedBy[n.removedBy] ?? 0) + 1;
   return {
     ppq: q.model.ppq,
     tempoMap: q.model.tempoMap,
@@ -139,7 +192,9 @@ export function runPipeline(input: NoteModel, settings: PipelineSettings): Pipel
     separation: sep,
     parts,
     rhythmChords,
-    overSpan,
+    unresolved,
+    initialViolations,
+    removedBy,
     timings,
   };
 }
