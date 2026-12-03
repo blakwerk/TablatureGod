@@ -159,7 +159,7 @@ export const SONGS: SongSpec[] = [
     key: { tonic: 4, mode: 'major' },
     tempoMap: [{ tick: 0, bpm: 100 }],
     timeSigMap: [{ tick: 0, numerator: 4, denominator: 4 }],
-    chords: ['E', 'E', 'A', 'A', 'E', 'E', 'B5', 'A', 'E', 'A', 'E', 'B5'],
+    chords: ['E5', 'E5', 'A5', 'A5', 'E5', 'E5', 'B5', 'A5', 'E5', 'A5', 'E5', 'B5'],
     rhythm: 'shuffle',
     leadBars: [2, 11],
     leadRegister: [68, 88],

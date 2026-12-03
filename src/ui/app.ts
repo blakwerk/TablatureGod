@@ -4,7 +4,8 @@ import { defaultSettings, type PipelineResult, type PipelineSettings } from '../
 import { buildAlphaTex, type BeatRef, type RenderTrack } from '../render/alphatex';
 import { TabPlayer, AT_PPQ } from '../playback/player';
 import { AnalysisClient } from '../workers/client';
-import { pitchName } from '../analysis/chords/names';
+import { chordName, keyName, parseTuning, pitchName, PITCH_NAMES, tuningText } from '../analysis/chords/names';
+import { defaults } from '../config';
 import type { Note, NoteModel } from '../types';
 import { $, esc, fmtTime, toast } from './dom';
 
@@ -249,7 +250,7 @@ export class App {
   private renderScore() {
     const r = this.result!;
     const active = r.notes.filter((n) => !n.removedBy);
-    const tracks: RenderTrack[] = [{ name: 'Guitar', kind: 'tab', notes: active, positions: r.positions, program: 25 }];
+    const tracks: RenderTrack[] = [{ name: 'Guitar', kind: 'tab', notes: active, positions: r.positions, chords: r.chords, program: 25 }];
     const out = buildAlphaTex({ ppq: r.ppq, bars: r.bars, tempoMap: r.tempoMap, instrument: this.settings.instrument, tracks });
     this.beats = out.beats;
     this.player.load(out.tex, [0], tracks.length);
@@ -277,6 +278,7 @@ export class App {
     strip.innerHTML = `
       <span class="stat"><b>${r.bars.length}</b> bars</span>
       <span class="stat"><b>${bpm}</b> bpm</span>
+      <span class="stat">Key <b>${keyName(r.key)}</b>${this.settings.keyOverride ? ' (manual)' : ''}</span>
       <span class="stat"><b>${active}</b> notes</span>
       <span class="stat" title="Removed by cleanup filters"><b>${removed}</b> removed</span>`;
   }
@@ -285,8 +287,11 @@ export class App {
     const s = this.settings;
     const d = s.denoise.stage1;
     const side = $('#sidebar', this.root);
-    side.innerHTML = `
-      <details class="panel" open>
+    const openState = new Map<string, boolean>();
+    side.querySelectorAll('details.panel').forEach((d) => openState.set(d.querySelector('summary')!.textContent!, (d as HTMLDetailsElement).open));
+    const scrollTop = side.scrollTop;
+    side.innerHTML = `${this.instrumentPanel()}${this.keyPanel()}
+      <details class="panel">
         <summary>Cleanup</summary>
         <div class="panel-body">
           <label class="check"><input type="checkbox" data-filter="minDuration" ${d.minDuration.enabled ? 'checked' : ''}/> Remove very short notes (&lt; 1/${d.minDuration.noteValue})</label>
@@ -317,6 +322,143 @@ export class App {
     );
     ($('#grid', side) as HTMLSelectElement).addEventListener('change', (e) => {
       s.quantize.grids = (e.target as HTMLSelectElement).value.split(',');
+      this.analyse();
+    });
+    this.bindInstrumentPanel(side);
+    this.bindKeyPanel(side);
+    this.bindExtraPanels(side);
+    side.querySelectorAll('details.panel').forEach((d) => {
+      const v = openState.get(d.querySelector('summary')!.textContent!);
+      if (v !== undefined) (d as HTMLDetailsElement).open = v;
+    });
+    side.scrollTop = scrollTop;
+  }
+
+  /** Hook for later milestones' panels. */
+  protected bindExtraPanels(_side: HTMLElement) {}
+
+  private instrumentPanel(): string {
+    const inst = this.settings.instrument;
+    const presets = defaults.tunings.presets.filter((p) => p.tuning.length === inst.strings);
+    const current = presets.find((p) => p.tuning.join() === inst.tuning.join());
+    return `
+      <details class="panel" open>
+        <summary>Instrument</summary>
+        <div class="panel-body">
+          <div class="row">
+            <div class="field" style="flex:1"><label for="strings">Strings</label>
+              <select id="strings">${[4, 5, 6, 7, 8, 9, 10, 11, 12].map((n) => `<option ${n === inst.strings ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+            <div class="field" style="flex:1"><label for="capo">Capo</label>
+              <select id="capo">${Array.from({ length: 13 }, (_, i) => `<option value="${i}" ${i === inst.capo ? 'selected' : ''}>${i === 0 ? 'None' : `Fret ${i}`}</option>`).join('')}</select></div>
+            <div class="field" style="flex:1"><label for="max-fret">Frets</label>
+              <select id="max-fret">${[12, 15, 17, 19, 20, 21, 22, 24].map((n) => `<option ${n === inst.maxFret ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+          </div>
+          <div class="field"><label for="tuning-preset">Tuning</label>
+            <select id="tuning-preset">
+              ${presets.map((p) => `<option value="${p.id}" ${current?.id === p.id ? 'selected' : ''}>${esc(p.name)}</option>`).join('')}
+              <option value="custom" ${current ? '' : 'selected'}>Custom…</option>
+            </select>
+          </div>
+          <div class="field"><label for="tuning-text">Strings, lowest first</label>
+            <div class="row"><input id="tuning-text" type="text" value="${tuningText(inst.tuning)}" spellcheck="false" style="flex:1;min-width:0" aria-describedby="tuning-hint" />
+            <button class="btn small" id="tuning-apply">Apply</button></div>
+            <span class="hint" id="tuning-hint">Note names such as E2 A2 D3 G3 B3 E4.</span>
+          </div>
+        </div>
+      </details>`;
+  }
+
+  private bindInstrumentPanel(side: HTMLElement) {
+    const inst = this.settings.instrument;
+    const apply = (tuning: number[]) => {
+      inst.tuning = tuning;
+      inst.strings = tuning.length;
+      this.analyse();
+    };
+    ($('#strings', side) as HTMLSelectElement).addEventListener('change', (e) => {
+      const n = Number((e.target as HTMLSelectElement).value);
+      const preset = defaults.tunings.presets.find((p) => p.tuning.length === n);
+      if (preset) apply([...preset.tuning]);
+      else {
+        // Extend or trim the current tuning in fourths from the top/bottom.
+        const t = [...inst.tuning];
+        while (t.length < n) t.unshift(t[0] - 5);
+        while (t.length > n) t.shift();
+        apply(t);
+      }
+    });
+    ($('#capo', side) as HTMLSelectElement).addEventListener('change', (e) => {
+      inst.capo = Number((e.target as HTMLSelectElement).value);
+      this.analyse();
+    });
+    ($('#max-fret', side) as HTMLSelectElement).addEventListener('change', (e) => {
+      inst.maxFret = Number((e.target as HTMLSelectElement).value);
+      this.analyse();
+    });
+    ($('#tuning-preset', side) as HTMLSelectElement).addEventListener('change', (e) => {
+      const p = defaults.tunings.presets.find((x) => x.id === (e.target as HTMLSelectElement).value);
+      if (p) apply([...p.tuning]);
+      else ($('#tuning-text', side) as HTMLInputElement).focus();
+    });
+    const applyText = () => {
+      const t = parseTuning(($('#tuning-text', side) as HTMLInputElement).value);
+      if (!t) {
+        toast('Could not read that tuning. Use note names like E2 A2 D3 G3 B3 E4 (4 to 12 strings).');
+        return;
+      }
+      apply(t);
+    };
+    $('#tuning-apply', side).addEventListener('click', applyText);
+    $('#tuning-text', side).addEventListener('keydown', (e) => {
+      if ((e as KeyboardEvent).key === 'Enter') applyText();
+    });
+  }
+
+  private keyPanel(): string {
+    const r = this.result;
+    if (!r) return '';
+    const ov = this.settings.keyOverride;
+    const chips = r.keyCandidates
+      .map((k) => {
+        const pressed = k.tonic === r.key.tonic && k.mode === r.key.mode;
+        return `<button class="chip" data-tonic="${k.tonic}" data-mode="${k.mode}" aria-pressed="${pressed}">${keyName(k)}<span class="score">${k.score.toFixed(2)}</span></button>`;
+      })
+      .join('');
+    const opts = PITCH_NAMES.flatMap((n, i) =>
+      (['major', 'minor'] as const).map((m) => `<option value="${i}:${m}" ${ov && ov.tonic === i && ov.mode === m ? 'selected' : ''}>${n} ${m}</option>`),
+    ).join('');
+    const changes = r.chords.length;
+    return `
+      <details class="panel" open>
+        <summary>Key &amp; chords</summary>
+        <div class="panel-body">
+          <div class="field"><span class="field-label">Detected key (best 3)</span><div class="chips" id="key-chips">${chips}</div></div>
+          <div class="field"><label for="key-manual">Set key manually</label>
+            <select id="key-manual"><option value="">Use detected key</option>${opts}</select></div>
+          <div class="hint">${changes} chord ${changes === 1 ? 'change' : 'changes'}: ${esc(
+            r.chords.slice(0, 8).map((c) => chordName(c)).join(' · '),
+          )}${changes > 8 ? ' …' : ''}</div>
+        </div>
+      </details>`;
+  }
+
+  private bindKeyPanel(side: HTMLElement) {
+    side.querySelectorAll<HTMLButtonElement>('#key-chips .chip').forEach((b) =>
+      b.addEventListener('click', () => {
+        const r = this.result!;
+        const k = { tonic: Number(b.dataset.tonic), mode: b.dataset.mode as 'major' | 'minor' };
+        const top = r.keyCandidates[0];
+        this.settings.keyOverride = top && top.tonic === k.tonic && top.mode === k.mode ? null : k;
+        this.analyse();
+      }),
+    );
+    const manual = side.querySelector('#key-manual') as HTMLSelectElement | null;
+    manual?.addEventListener('change', () => {
+      if (!manual.value) this.settings.keyOverride = null;
+      else {
+        const [t, m] = manual.value.split(':');
+        this.settings.keyOverride = { tonic: Number(t), mode: m as 'major' | 'minor' };
+      }
       this.analyse();
     });
   }
