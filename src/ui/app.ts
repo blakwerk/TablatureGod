@@ -11,6 +11,8 @@ import { fretOptions } from '../fingering/fingering';
 import type { PlaybackMode } from '../playback/player';
 import { FEATURE_KEYS } from '../types';
 import { $, esc, fmtTime, toast } from './dom';
+import { FeedbackController } from './feedback';
+import { songHash } from '../feedback/records';
 
 interface Sample {
   file: string;
@@ -33,6 +35,7 @@ export class App {
   private mode: PlaybackMode = 'both';
   private showRemoved = false;
   private selection: { startBar: number; endBar: number } | null = null;
+  readonly feedback = new FeedbackController({ result: () => this.result, settings: () => this.settings, analyse: () => this.analyse() });
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -220,15 +223,14 @@ export class App {
     this.fileName = name;
     this.model = selectTracks(parsed, tracks);
     this.settings.restored = [];
+    this.settings.corrections = {};
     $('#file-name', this.root).textContent = name;
     $('#empty', this.root).hidden = true;
     $('#paper', this.root).hidden = false;
-    this.onModelLoaded();
+    const restored = await this.feedback.songLoaded(songHash(bytes), name);
+    if (restored) toast(`Restored ${restored} of your note moves for this song.`);
     await this.analyse();
   }
-
-  /** Hook for later milestones (song hash, feedback). */
-  protected onModelLoaded() {}
 
   private askTracks(parsed: ParseResult): Promise<number[]> {
     const dlg = $('#track-dialog', document.body) as HTMLDialogElement;
@@ -265,6 +267,7 @@ export class App {
       this.renderSidebar();
       this.renderStrip();
       this.renderScore();
+      void this.feedback.saveSession();
     } catch (e) {
       toast(`Analysis failed: ${e instanceof Error ? e.message : e}`);
     } finally {
@@ -418,24 +421,23 @@ export class App {
     const start = r.bars[Math.max(0, startBar)]?.startTick ?? 0;
     const end = r.bars[Math.min(r.bars.length - 1, endBar)]?.endTick ?? Infinity;
     let count = 0;
+    const changed: { noteId: string; label: PartLabel }[] = [];
     for (const n of r.notes) {
       if (n.removedBy || n.onsetTicks < start || n.onsetTicks >= end || n.pitch < minPitch || n.pitch > maxPitch) continue;
       const a = r.separation.assignments[n.id];
       if (from && a?.label !== from) continue;
       if (a?.label !== label || a.source !== 'user') {
         this.settings.corrections[n.id] = label;
+        changed.push({ noteId: n.id, label });
         count++;
       }
     }
     if (count) {
-      this.onCorrections(Object.keys(this.settings.corrections), 'range', [startBar, endBar]);
+      this.feedback.recordCorrections(changed, [startBar, endBar]);
       this.analyse();
     }
     return count;
   }
-
-  /** Hook: called with corrected note ids (M5 records them as feedback). */
-  protected onCorrections(_ids: string[], _scope: 'note' | 'range', _bars: [number, number]) {}
 
 
   private updatePlayerBar() {
@@ -469,7 +471,7 @@ export class App {
     const openState = new Map<string, boolean>();
     side.querySelectorAll('details.panel').forEach((d) => openState.set(d.querySelector('summary')!.textContent!, (d as HTMLDetailsElement).open));
     const scrollTop = side.scrollTop;
-    side.innerHTML = `${this.separationPanel()}${this.playabilityPanel()}${this.instrumentPanel()}${this.keyPanel()}
+    side.innerHTML = `${this.separationPanel()}${this.feedback.panelHtml()}${this.playabilityPanel()}${this.instrumentPanel()}${this.keyPanel()}
       <details class="panel">
         <summary>Cleanup</summary>
         <div class="panel-body">
@@ -519,7 +521,8 @@ export class App {
     this.bindKeyPanel(side);
     this.bindSeparationPanel(side);
     this.bindPlayabilityPanel(side);
-    this.bindExtraPanels(side);
+    this.feedback.bindPanel(side);
+    this.feedback.bindVotes(side);
     side.querySelectorAll('details.panel').forEach((d) => {
       const v = openState.get(d.querySelector('summary')!.textContent!);
       if (v !== undefined) (d as HTMLDetailsElement).open = v;
@@ -527,8 +530,6 @@ export class App {
     side.scrollTop = scrollTop;
   }
 
-  /** Hook for later milestones' panels. */
-  protected bindExtraPanels(_side: HTMLElement) {}
 
   private separationPanel(): string {
     const r = this.result;
@@ -541,7 +542,7 @@ export class App {
           <div><div>Bars ${sec.startBar + 1}–${sec.endBar + 1}</div>
             <div class="meta">confidence ${(sec.confidence * 100).toFixed(0)}% · lowest bar ${sec.lowestBar + 1} (${(sec.lowestConfidence * 100).toFixed(0)}%)</div>
             <div class="conf-bar ${low ? 'low' : ''}"><div style="width:${Math.round(sec.confidence * 100)}%"></div></div></div>
-          <div class="row" data-votes="${sec.id}"></div>
+          <div class="row" data-votes="${sec.id}">${this.feedback.voteButtons(`section:${sec.id}`, `Bars ${sec.startBar + 1} to ${sec.endBar + 1}`)}${low ? this.feedback.abButton(sec) : ''}</div>
         </div>`;
       })
       .join('');
@@ -552,6 +553,7 @@ export class App {
         <summary>Rhythm / lead split</summary>
         <div class="panel-body">
           <div class="hint">${r.parts.rhythm.length} rhythm notes · ${r.parts.lead.length} lead notes${userCount ? ` · ${userCount} set by you` : ''}. Shaded bars are low confidence: listen to them with the Rhythm and Lead buttons below.</div>
+          <div class="row part-votes"><span>Whole rhythm part</span>${this.feedback.voteButtons('part:rhythm', 'Whole rhythm part')}<span>Whole lead part</span>${this.feedback.voteButtons('part:lead', 'Whole lead part')}</div>
           <div class="sections">${rows}</div>
           <div class="field"><span class="field-label">Reassign notes</span>
             <div class="row">Bars <input id="re-from" type="number" min="1" max="${r.bars.length}" value="${sel ? sel.startBar + 1 : 1}" style="width:64px" aria-label="From bar" />
@@ -583,6 +585,7 @@ export class App {
     side.querySelector('#re-rhythm')?.addEventListener('click', () => go('rhythm'));
     side.querySelector('#re-lead')?.addEventListener('click', () => go('lead'));
     side.querySelector('#re-clear')?.addEventListener('click', () => {
+      this.feedback.recordRevert(Object.keys(this.settings.corrections));
       this.settings.corrections = {};
       this.analyse();
     });
@@ -876,13 +879,17 @@ export class App {
     if (act === 'restore') {
       this.settings.restored.push(n.id);
     } else if (act === 'auto') {
+      this.feedback.recordRevert([n.id]);
       delete this.settings.corrections[n.id];
     } else {
       const a = r.separation.assignments[n.id];
       const ids = act === 'stream' && a?.streamId ? r.separation.streams.find((s) => s.id === a.streamId)?.noteIds ?? [n.id] : [n.id];
       for (const id of ids) this.settings.corrections[id] = other;
       const bar = r.bars.findIndex((b) => b.startTick <= n.onsetTicks && b.endTick > n.onsetTicks);
-      this.onCorrections(ids, 'note', [bar, bar]);
+      this.feedback.recordCorrections(
+        ids.map((id) => ({ noteId: id, label: other })),
+        [bar, bar],
+      );
     }
     this.analyse();
   }

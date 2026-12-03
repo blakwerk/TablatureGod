@@ -227,7 +227,16 @@ input[type='text'] {
 .panel-body {
   padding: 2px 16px 14px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
+}
+.panel-body select,
+.panel-body input[type='range'] {
+  max-width: 100%;
+  min-width: 0;
+}
+.sidebar {
+  overflow-x: hidden;
 }
 .field {
   display: grid;
@@ -551,9 +560,42 @@ dialog h2 {
 .conf-bar.low > div {
   background: var(--warn);
 }
+.votes {
+  display: inline-flex;
+  gap: 2px;
+}
+.vote {
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  filter: grayscale(0.7);
+}
+.vote:hover {
+  filter: none;
+}
 .vote[aria-pressed='true'] {
   background: var(--accent-soft);
   border-color: var(--accent);
+  filter: none;
+}
+.part-votes {
+  font-size: 12px;
+  color: var(--muted);
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.ab-row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fb-dialog p {
+  margin: 0 0 10px;
 }
 .flags-list {
   display: grid;

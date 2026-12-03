@@ -10,6 +10,7 @@ import chords from '../config/chords.json';
 import key from '../config/key.json';
 import fingering from '../config/fingering.json';
 import simplify from '../config/simplify.json';
+import feedback from '../config/feedback.json';
 import type { InstrumentConfig } from './types';
 
 export type QuantizeConfig = typeof quantize;
@@ -31,6 +32,7 @@ export type ChordConfig = typeof chords;
 export type KeyConfig = typeof key;
 export type FingeringConfig = typeof fingering;
 export type SimplifyConfig = typeof simplify;
+export type FeedbackConfig = typeof feedback;
 export type TuningPreset = { id: string; name: string; tuning: number[] };
 
 export const defaults = {
@@ -44,6 +46,7 @@ export const defaults = {
   key,
   fingering,
   simplify,
+  feedback,
 };
 
 export const STANDARD_TUNING = [40, 45, 50, 55, 59, 64];

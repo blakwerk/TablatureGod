@@ -1,0 +1,48 @@
+{
+  "ab": {
+    "alternative": {
+      "version": "alt-melodic-1",
+      "weights": {
+        "polyphony": 4.5,
+        "register": 4.0,
+        "regularity": 2.5,
+        "articulation": 2.5,
+        "continuity": 3.0,
+        "intervalShape": 3.0
+      },
+      "bias": -11.5
+    },
+    "flipBelowConfidence": 0.4,
+    "maxBars": 8,
+    "minChanged": 3
+  },
+  "listen": {
+    "maxBars": 4,
+    "maxStreams": 12
+  },
+  "tuning": {
+    "l2": 0.02,
+    "learningRate": 0.5,
+    "iterations": 3000,
+    "sampleWeights": {
+      "correction": 1.0,
+      "listen": 1.0,
+      "goodVote": 0.3,
+      "ab": 0.5,
+      "fixture": 0.2,
+      "pair": 0.5
+    },
+    "fixtureNoise": [
+      "clean",
+      "low",
+      "medium",
+      "high"
+    ],
+    "blendSteps": [
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ]
+  }
+}

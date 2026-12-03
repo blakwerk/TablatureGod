@@ -5,6 +5,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { allFixtures, fixtureTracks, PPQ } from '../src/fixtures/synth';
 import { writeMidi } from '../src/parser/writeMidi';
+import { simulateFeedback } from '../src/eval/simulateFeedback';
+import { exportFeedback } from '../src/feedback/records';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = join(root, 'tests/fixtures/synthetic');
@@ -60,4 +62,10 @@ for (const f of allFixtures()) {
   }
 }
 writeFileSync(join(samplesDir, 'index.json'), JSON.stringify(samples, null, 1));
+// Simulated feedback (not real listening): exercises the tuning script end to end (roadmap 5.10 acceptance).
+const fbDir = join(root, 'tests/fixtures/feedback');
+mkdirSync(fbDir, { recursive: true });
+const sim = simulateFeedback(allFixtures(['medium', 'high']));
+writeFileSync(join(fbDir, 'simulated.json'), exportFeedback(sim, '2026-01-01T00:00:00.000Z'));
+console.log(`Wrote ${sim.length} simulated feedback records`);
 console.log(`Wrote fixtures to ${outDir} and ${samples.length} samples to ${samplesDir}`);
