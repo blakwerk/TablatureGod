@@ -93,3 +93,31 @@ describe('alphaTex rendering', () => {
     expect(all.sort()).toEqual(notes.map((n) => n.pitch).sort());
   });
 });
+
+describe('two-part rendering', () => {
+  it('renders rhythm and lead for every fixture, aligned bar for bar across tempo and time-signature changes', () => {
+    for (const f of allFixtures(['clean', 'high'])) {
+      const r = runPipeline(f.model, defaultSettings());
+      const byId = new Map(r.notes.map((n) => [n.id, n]));
+      const out = buildAlphaTex({
+        ppq: r.ppq,
+        bars: r.bars,
+        tempoMap: r.tempoMap,
+        instrument: defaultSettings().instrument,
+        tracks: [
+          { name: 'Rhythm', kind: 'tab', notes: r.parts.rhythm.map((id) => byId.get(id)!), positions: r.positions, chords: r.rhythmChords },
+          { name: 'Lead', kind: 'tab', notes: r.parts.lead.map((id) => byId.get(id)!), positions: r.positions },
+        ],
+      });
+      const score = load(out.tex);
+      for (const t of score.tracks) {
+        const bars = t.staves[0].bars;
+        expect(bars.length, `${f.name} ${t.name}`).toBe(r.bars.length);
+        bars.forEach((bar, i) => {
+          const total = bar.voices[0].beats.reduce((s, b) => s + beatTicks(b), 0);
+          expect(total, `${f.name} ${t.name} bar ${i}`).toBeCloseTo(((r.bars[i].endTick - r.bars[i].startTick) / r.ppq) * 960, 0);
+        });
+      }
+    }
+  });
+});

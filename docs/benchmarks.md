@@ -21,3 +21,35 @@ Chords recognized on the whole (unseparated) track. Noise levels are defined in 
 | arpeggio-c-major | 100.0% | 100.0% | 100.0% | 92.2% |
 | shuffle-e-major | 100.0% | 100.0% | 100.0% | 100.0% |
 | **Mean** | **100.0%** | **100.0%** | **100.0%** | **98.7%** |
+
+## Rhythm/lead separation: note-level F1
+
+Weights version `hand-2`. Notes removed by cleanup and spurious (noise) notes are not scored. Labelled Suno pairs are not available yet (owner task S3 deferred), so only synthetic fixtures are scored.
+
+| Fixture | Rhythm F1 | Lead F1 | Macro F1 | Accuracy | Notes |
+|---|---|---|---|---|---|
+| pop-g-major.clean | 0.991 | 0.909 | 0.950 | 0.984 | 551 |
+| pop-g-major.low | 0.991 | 0.909 | 0.950 | 0.983 | 539 |
+| pop-g-major.medium | 0.987 | 0.885 | 0.936 | 0.977 | 526 |
+| pop-g-major.high | 0.982 | 0.843 | 0.913 | 0.968 | 505 |
+| rock-a-minor.clean | 0.991 | 0.938 | 0.965 | 0.984 | 444 |
+| rock-a-minor.low | 0.991 | 0.937 | 0.964 | 0.984 | 442 |
+| rock-a-minor.medium | 0.996 | 0.973 | 0.985 | 0.993 | 430 |
+| rock-a-minor.high | 0.983 | 0.887 | 0.935 | 0.971 | 416 |
+| waltz-d-major.clean | 0.982 | 0.932 | 0.957 | 0.972 | 177 |
+| waltz-d-major.low | 0.978 | 0.919 | 0.949 | 0.966 | 175 |
+| waltz-d-major.medium | 0.974 | 0.901 | 0.938 | 0.959 | 170 |
+| waltz-d-major.high | 0.956 | 0.813 | 0.884 | 0.929 | 168 |
+| ballad-e-minor-changes.clean | 0.988 | 0.956 | 0.972 | 0.981 | 213 |
+| ballad-e-minor-changes.low | 0.985 | 0.945 | 0.965 | 0.976 | 212 |
+| ballad-e-minor-changes.medium | 0.985 | 0.944 | 0.964 | 0.976 | 207 |
+| ballad-e-minor-changes.high | 0.984 | 0.943 | 0.963 | 0.975 | 201 |
+| arpeggio-c-major.clean | 0.996 | 0.990 | 0.993 | 0.994 | 181 |
+| arpeggio-c-major.low | 0.992 | 0.981 | 0.987 | 0.989 | 177 |
+| arpeggio-c-major.medium | 0.988 | 0.970 | 0.979 | 0.983 | 173 |
+| arpeggio-c-major.high | 0.987 | 0.969 | 0.978 | 0.982 | 167 |
+| shuffle-e-major.clean | 0.998 | 0.991 | 0.995 | 0.997 | 344 |
+| shuffle-e-major.low | 0.998 | 0.991 | 0.995 | 0.997 | 340 |
+| shuffle-e-major.medium | 0.996 | 0.981 | 0.989 | 0.994 | 333 |
+| shuffle-e-major.high | 0.994 | 0.971 | 0.983 | 0.991 | 321 |
+| **Aggregate (mean macro F1)** | | | **0.962** | | |

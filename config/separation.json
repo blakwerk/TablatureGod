@@ -10,7 +10,8 @@
     "smoothingBeats": 1,
     "streamBlend": 0.7,
     "chordEventMin": 3,
-    "strongStream": 0.75
+    "strongStream": 0.75,
+    "topVoiceGap": 5
   },
   "powerChordMaxPitch": 62,
   "lowConfidenceThreshold": 0.4,
@@ -19,5 +20,6 @@
     "noveltyThreshold": 0.25,
     "minSectionBars": 2,
     "fallbackBars": 4
-  }
+  },
+  "detachedPolyphonyFactor": 0.3
 }

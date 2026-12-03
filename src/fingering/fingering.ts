@@ -137,7 +137,9 @@ function staticCost(
       countFretted++;
     }
   }
-  let cost = spanCost + (w.highFret * high) / n - (w.openStringBonus * open) / n;
+  // Open strings help chords; in a lead line they cause jumps across the neck, so no bonus there.
+  const openBonus = opts.part === 'lead' ? 0 : w.openStringBonus;
+  let cost = spanCost + (w.highFret * high) / n - (openBonus * open) / n;
   if (countFretted) cost += w.lowPositionPreference * (sumFretted / countFretted);
   if (shapes && n >= 3 && matchesShape(c.strings, c.frets.map((f) => f - inst.capo))) cost -= w.shapeBonus;
   return cost;
@@ -170,7 +172,8 @@ function candidatesFor(
   const overSpan = within.length === 0 && raw.length > 0;
   const pool = within.length ? within : raw;
   const cands: Candidate[] = pool.map((r) => {
-    const fretted = r.frets.filter((f) => f > inst.capo);
+    // In a lead line an open string still anchors the hand near the nut, so it counts as position 0.
+    const fretted = opts.part === 'lead' ? r.frets : r.frets.filter((f) => f > inst.capo);
     return {
       frets: r.frets,
       strings: r.strings,

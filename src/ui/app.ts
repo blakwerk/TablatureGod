@@ -4,9 +4,12 @@ import { defaultSettings, type PipelineResult, type PipelineSettings } from '../
 import { buildAlphaTex, type BeatRef, type RenderTrack } from '../render/alphatex';
 import { TabPlayer, AT_PPQ } from '../playback/player';
 import { AnalysisClient } from '../workers/client';
-import { chordName, keyName, parseTuning, pitchName, PITCH_NAMES, tuningText } from '../analysis/chords/names';
+import { chordName, keyName, parsePitchName, parseTuning, pitchName, PITCH_NAMES, tuningText } from '../analysis/chords/names';
 import { defaults } from '../config';
-import type { Note, NoteModel } from '../types';
+import type { Note, NoteModel, PartLabel, FretPosition } from '../types';
+import { fretOptions } from '../fingering/fingering';
+import type { PlaybackMode } from '../playback/player';
+import { FEATURE_KEYS } from '../types';
 import { $, esc, fmtTime, toast } from './dom';
 
 interface Sample {
@@ -27,6 +30,9 @@ export class App {
   private notesById = new Map<string, Note>();
   private samples: Sample[] = [];
   private playing = false;
+  private mode: PlaybackMode = 'both';
+  private showRemoved = false;
+  private selection: { startBar: number; endBar: number } | null = null;
 
   constructor(root: HTMLElement) {
     this.root = root;
@@ -41,6 +47,7 @@ export class App {
       onPosition: (cur, end) => {
         $('#time', this.root).textContent = `${fmtTime(cur)} / ${fmtTime(end)}`;
       },
+      onRange: (range) => this.onRange(range),
     });
     (window as unknown as { tabForge: App }).tabForge = this;
     this.bind();
@@ -85,11 +92,17 @@ export class App {
     <button class="btn" id="loop" aria-pressed="false" disabled title="Loop the selected bars (drag across bars to select)">⟲ Loop</button>
     <label class="row">Tempo <select id="speed" aria-label="Tempo scale"></select></label>
     <span class="time" id="time">0:00 / 0:00</span>
-    <span id="playback-modes"></span>
+    <div class="seg" id="modes" role="group" aria-label="What to play">
+      <button data-mode="both" aria-pressed="true">Both</button>
+      <button data-mode="rhythm" aria-pressed="false">Rhythm</button>
+      <button data-mode="lead" aria-pressed="false">Lead</button>
+      <button data-mode="original" aria-pressed="false" title="The unseparated MIDI, for comparison">Original</button>
+    </div>
   </footer>
 </div>
 <div class="drop-overlay" id="drop">Drop a MIDI file to open it</div>
 <div class="tooltip" id="tooltip" role="tooltip"></div>
+<div class="note-menu" id="note-menu" hidden></div>
 <div class="toast" role="status" aria-live="polite"></div>
 <dialog id="track-dialog">
   <form method="dialog">
@@ -153,7 +166,19 @@ export class App {
         this.player.playPause();
       }
     });
+    this.root.querySelectorAll<HTMLButtonElement>('#modes button').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.mode = b.dataset.mode as PlaybackMode;
+        this.root.querySelectorAll('#modes button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        this.applyMode();
+      }),
+    );
     const score = $('#score', this.root);
+    score.addEventListener('click', (e) => this.noteClick(e));
+    document.addEventListener('click', (e) => {
+      const menu = $('#note-menu', document.body);
+      if (!menu.hidden && !menu.contains(e.target as Node) && !score.contains(e.target as Node)) menu.hidden = true;
+    });
     score.addEventListener('mousemove', (e) => this.hover(e));
     score.addEventListener('mouseleave', () => ($('#tooltip', document.body).style.display = 'none'));
   }
@@ -249,16 +274,160 @@ export class App {
 
   private renderScore() {
     const r = this.result!;
-    const active = r.notes.filter((n) => !n.removedBy);
-    const tracks: RenderTrack[] = [{ name: 'Guitar', kind: 'tab', notes: active, positions: r.positions, chords: r.chords, program: 25 }];
+    const byPart = (ids: string[]) => ids.map((id) => this.notesById.get(id)!);
+    const rhythm = byPart(r.parts.rhythm);
+    const lead = byPart(r.parts.lead);
+    const positions: Record<string, FretPosition> = { ...r.positions };
+    const ghostIds = new Set<string>();
+    if (this.showRemoved) {
+      const ghosts = this.ghostNotes(positions);
+      for (const g of ghosts.rhythm) (rhythm.push(g), ghostIds.add(g.id));
+      for (const g of ghosts.lead) (lead.push(g), ghostIds.add(g.id));
+    }
+    const original = r.notes.filter((n) => !n.removedBy);
+    const tracks: RenderTrack[] = [
+      { name: 'Rhythm', kind: 'tab', notes: rhythm, positions, chords: r.rhythmChords, program: 25, ghostIds },
+      { name: 'Lead', kind: 'tab', notes: lead, positions, program: 29, ghostIds },
+      { name: 'Original', kind: 'score', notes: original, program: 26 },
+    ];
     const out = buildAlphaTex({ ppq: r.ppq, bars: r.bars, tempoMap: r.tempoMap, instrument: this.settings.instrument, tracks });
     this.beats = out.beats;
-    this.player.load(out.tex, [0], tracks.length);
+    this.player.load(out.tex, this.mode === 'original' ? [2] : [0, 1], tracks.length);
+  }
+
+  /** Removed notes drawn ghosted in the part of their nearest kept neighbour, on a free string. */
+  private ghostNotes(positions: Record<string, FretPosition>): { rhythm: Note[]; lead: Note[] } {
+    const r = this.result!;
+    const out = { rhythm: [] as Note[], lead: [] as Note[] };
+    const active = r.notes.filter((n) => !n.removedBy);
+    const usedStrings = new Map<number, Set<number>>();
+    for (const n of active) {
+      const p = r.positions[n.id];
+      if (!p) continue;
+      if (!usedStrings.has(n.onsetTicks)) usedStrings.set(n.onsetTicks, new Set());
+      usedStrings.get(n.onsetTicks)!.add(p.string);
+    }
+    for (const n of r.notes) {
+      if (!n.removedBy || n.removedBy === 'zero_length') continue;
+      let best: Note | null = null;
+      let bestD = Infinity;
+      for (const a of active) {
+        const d = Math.abs(a.onsetTicks - n.onsetTicks) / r.ppq + Math.abs(a.pitch - n.pitch) / 12;
+        if (d < bestD) [best, bestD] = [a, d];
+      }
+      const label: PartLabel = best ? r.separation.assignments[best.id]?.label ?? 'rhythm' : 'rhythm';
+      const used = usedStrings.get(n.onsetTicks) ?? new Set<number>();
+      const opts = fretOptions(n.pitch, this.settings.instrument).filter((o) => !used.has(o.string));
+      if (!opts.length) continue;
+      opts.sort((a, b) => Math.abs(a.fret - 5) - Math.abs(b.fret - 5));
+      positions[n.id] = opts[0];
+      used.add(opts[0].string);
+      usedStrings.set(n.onsetTicks, used);
+      out[label].push(n);
+    }
+    return out;
+  }
+
+  private applyMode() {
+    if (!this.result) return;
+    const wantVisible = this.mode === 'original' ? [2] : [0, 1];
+    if (wantVisible.join() !== this.player.visible.join()) {
+      this.renderScore();
+      return;
+    }
+    this.player.playOnly(this.mode === 'both' ? [0, 1] : this.mode === 'rhythm' ? [0] : this.mode === 'lead' ? [1] : [2]);
   }
 
   private afterRender() {
     this.updatePlayerBar();
+    this.player.playOnly(this.mode === 'both' ? [0, 1] : this.mode === 'rhythm' ? [0] : this.mode === 'lead' ? [1] : [2]);
+    this.drawOverlay();
   }
+
+  /** Shades low-confidence bars and marks the current selection. */
+  protected drawOverlay() {
+    const overlay = $('#overlay', this.root);
+    overlay.innerHTML = '';
+    const r = this.result;
+    const lookup = this.player.api.renderer.boundsLookup;
+    if (!r || !lookup) return;
+    const threshold = this.settings.separation.lowConfidenceThreshold;
+    const low = new Set(r.separation.barConfidence.filter((b) => b.notes > 0 && b.confidence < threshold).map((b) => b.bar));
+    const flagged = this.flaggedBars();
+    const frag = document.createDocumentFragment();
+    for (const sys of lookup.staffSystems) {
+      for (const mb of sys.bars) {
+        for (const bb of mb.bars) {
+          const idx = bb.bar.index;
+          const track = bb.bar.staff.track.index;
+          if (track > 1) continue;
+          const v = bb.visualBounds;
+          const add = (cls: string, title: string) => {
+            const d = document.createElement('div');
+            d.className = cls;
+            d.title = title;
+            Object.assign(d.style, { left: `${v.x}px`, top: `${v.y}px`, width: `${v.w}px`, height: `${v.h}px` });
+            frag.appendChild(d);
+          };
+          if (flagged.get(track)?.has(idx)) add('shade flag', 'Hard to play');
+          else if (low.has(idx)) add('shade', 'Low confidence: listen closely');
+          if (this.selection && idx >= this.selection.startBar && idx <= this.selection.endBar) add('sel', '');
+        }
+      }
+    }
+    overlay.appendChild(frag);
+  }
+
+  /** Bars flagged by feasibility checks, per track (filled in M4). */
+  protected flaggedBars(): Map<number, Set<number>> {
+    return new Map();
+  }
+
+  private onRange(range: { startTick: number; endTick: number } | null) {
+    const r = this.result;
+    if (!r || !range) {
+      this.selection = null;
+    } else {
+      const s = this.fromAtTick(range.startTick);
+      const e = this.fromAtTick(range.endTick) - 1;
+      const bar = (t: number) => Math.max(0, r.bars.findIndex((b) => b.startTick <= t && b.endTick > t));
+      this.selection = { startBar: bar(s), endBar: bar(Math.max(s, e)) };
+      const from = this.root.querySelector('#re-from') as HTMLInputElement | null;
+      const to = this.root.querySelector('#re-to') as HTMLInputElement | null;
+      if (from && to) {
+        from.value = String(this.selection.startBar + 1);
+        to.value = String(this.selection.endBar + 1);
+      }
+    }
+    this.drawOverlay();
+  }
+
+  /** Reassigns notes in a bar range (optionally within a pitch range) to a part. */
+  reassignRange(startBar: number, endBar: number, label: PartLabel, minPitch = 0, maxPitch = 127, from?: PartLabel) {
+    const r = this.result;
+    if (!r) return 0;
+    const start = r.bars[Math.max(0, startBar)]?.startTick ?? 0;
+    const end = r.bars[Math.min(r.bars.length - 1, endBar)]?.endTick ?? Infinity;
+    let count = 0;
+    for (const n of r.notes) {
+      if (n.removedBy || n.onsetTicks < start || n.onsetTicks >= end || n.pitch < minPitch || n.pitch > maxPitch) continue;
+      const a = r.separation.assignments[n.id];
+      if (from && a?.label !== from) continue;
+      if (a?.label !== label || a.source !== 'user') {
+        this.settings.corrections[n.id] = label;
+        count++;
+      }
+    }
+    if (count) {
+      this.onCorrections(Object.keys(this.settings.corrections), 'range', [startBar, endBar]);
+      this.analyse();
+    }
+    return count;
+  }
+
+  /** Hook: called with corrected note ids (M5 records them as feedback). */
+  protected onCorrections(_ids: string[], _scope: 'note' | 'range', _bars: [number, number]) {}
+
 
   private updatePlayerBar() {
     const ready = !!this.player?.isReady && !!this.result;
@@ -280,7 +449,8 @@ export class App {
       <span class="stat"><b>${bpm}</b> bpm</span>
       <span class="stat">Key <b>${keyName(r.key)}</b>${this.settings.keyOverride ? ' (manual)' : ''}</span>
       <span class="stat"><b>${active}</b> notes</span>
-      <span class="stat" title="Removed by cleanup filters"><b>${removed}</b> removed</span>`;
+      <span class="stat" title="Removed by cleanup filters"><b>${removed}</b> removed</span>
+      <span class="legend"><span><span class="swatch" style="background:var(--low-conf)"></span>low confidence</span><span><span class="swatch" style="background:var(--flag)"></span>hard to play</span></span>`;
   }
 
   protected renderSidebar() {
@@ -290,7 +460,7 @@ export class App {
     const openState = new Map<string, boolean>();
     side.querySelectorAll('details.panel').forEach((d) => openState.set(d.querySelector('summary')!.textContent!, (d as HTMLDetailsElement).open));
     const scrollTop = side.scrollTop;
-    side.innerHTML = `${this.instrumentPanel()}${this.keyPanel()}
+    side.innerHTML = `${this.separationPanel()}${this.instrumentPanel()}${this.keyPanel()}
       <details class="panel">
         <summary>Cleanup</summary>
         <div class="panel-body">
@@ -326,6 +496,7 @@ export class App {
     });
     this.bindInstrumentPanel(side);
     this.bindKeyPanel(side);
+    this.bindSeparationPanel(side);
     this.bindExtraPanels(side);
     side.querySelectorAll('details.panel').forEach((d) => {
       const v = openState.get(d.querySelector('summary')!.textContent!);
@@ -336,6 +507,75 @@ export class App {
 
   /** Hook for later milestones' panels. */
   protected bindExtraPanels(_side: HTMLElement) {}
+
+  private separationPanel(): string {
+    const r = this.result;
+    if (!r) return '';
+    const th = this.settings.separation.lowConfidenceThreshold;
+    const rows = r.separation.sections
+      .map((sec) => {
+        const low = sec.confidence < th;
+        return `<div class="section-row" data-section="${sec.id}">
+          <div><div>Bars ${sec.startBar + 1}–${sec.endBar + 1}</div>
+            <div class="meta">confidence ${(sec.confidence * 100).toFixed(0)}% · lowest bar ${sec.lowestBar + 1} (${(sec.lowestConfidence * 100).toFixed(0)}%)</div>
+            <div class="conf-bar ${low ? 'low' : ''}"><div style="width:${Math.round(sec.confidence * 100)}%"></div></div></div>
+          <div class="row" data-votes="${sec.id}"></div>
+        </div>`;
+      })
+      .join('');
+    const userCount = Object.keys(this.settings.corrections).length;
+    const sel = this.selection;
+    return `
+      <details class="panel" open>
+        <summary>Rhythm / lead split</summary>
+        <div class="panel-body">
+          <div class="hint">${r.parts.rhythm.length} rhythm notes · ${r.parts.lead.length} lead notes${userCount ? ` · ${userCount} set by you` : ''}. Shaded bars are low confidence: listen to them with the Rhythm and Lead buttons below.</div>
+          <div class="sections">${rows}</div>
+          <div class="field"><span class="field-label">Reassign notes</span>
+            <div class="row">Bars <input id="re-from" type="number" min="1" max="${r.bars.length}" value="${sel ? sel.startBar + 1 : 1}" style="width:64px" aria-label="From bar" />
+            to <input id="re-to" type="number" min="1" max="${r.bars.length}" value="${sel ? sel.endBar + 1 : 1}" style="width:64px" aria-label="To bar" /></div>
+            <div class="row">
+              <select id="re-filter" aria-label="Which notes"><option value="all">All notes</option><option value="rhythm">Notes now in rhythm</option><option value="lead">Notes now in lead</option></select>
+              <label class="row">at or above <input id="re-min" type="text" value="" placeholder="any" style="width:64px" aria-label="Lowest pitch" /></label>
+            </div>
+            <div class="row"><button class="btn small" id="re-rhythm">Move to rhythm</button><button class="btn small" id="re-lead">Move to lead</button>${userCount ? '<button class="btn small" id="re-clear">Clear my changes</button>' : ''}</div>
+            <span class="hint">Tip: drag across bars in the tab to select them.</span>
+          </div>
+          <label class="check"><input type="checkbox" id="show-removed" ${this.showRemoved ? 'checked' : ''}/> Show removed notes (ghosted)</label>
+        </div>
+      </details>`;
+  }
+
+  private bindSeparationPanel(side: HTMLElement) {
+    if (!this.result) return;
+    const go = (label: PartLabel) => {
+      const from = Number(($('#re-from', side) as HTMLInputElement).value) - 1;
+      const to = Number(($('#re-to', side) as HTMLInputElement).value) - 1;
+      const filter = ($('#re-filter', side) as HTMLSelectElement).value;
+      const minText = ($('#re-min', side) as HTMLInputElement).value.trim();
+      const min = minText ? parsePitchName(minText) ?? Number(minText) : 0;
+      if (Number.isNaN(min)) return toast('Pitch must be a note name like E4 or a MIDI number.');
+      const n = this.reassignRange(Math.min(from, to), Math.max(from, to), label, min, 127, filter === 'all' ? undefined : (filter as PartLabel));
+      toast(n ? `Moved ${n} notes to ${label}.` : 'No notes to move in that range.');
+    };
+    side.querySelector('#re-rhythm')?.addEventListener('click', () => go('rhythm'));
+    side.querySelector('#re-lead')?.addEventListener('click', () => go('lead'));
+    side.querySelector('#re-clear')?.addEventListener('click', () => {
+      this.settings.corrections = {};
+      this.analyse();
+    });
+    side.querySelector('#show-removed')?.addEventListener('change', (e) => {
+      this.showRemoved = (e.target as HTMLInputElement).checked;
+      this.renderScore();
+    });
+    side.querySelectorAll<HTMLElement>('.section-row').forEach((row) =>
+      row.addEventListener('dblclick', () => {
+        const sec = this.result!.separation.sections.find((x) => x.id === row.dataset.section)!;
+        this.selection = { startBar: sec.startBar, endBar: sec.endBar };
+        this.drawOverlay();
+      }),
+    );
+  }
 
   private instrumentPanel(): string {
     const inst = this.settings.instrument;
@@ -484,12 +724,65 @@ export class App {
 
   protected describe(note: Note): string {
     const pos = this.result?.positions[note.id];
+    const a = this.result?.separation.assignments[note.id];
     const parts = [`<div class="t-title">${pitchName(note.pitch)}${pos ? ` · string ${this.settings.instrument.strings - pos.string}, fret ${pos.fret - this.settings.instrument.capo}` : ''}</div>`];
-    parts.push(`<div>velocity ${note.velocity}</div>`);
-    const tags = [...(note.flags ?? [])];
-    if (note.originalPitch !== undefined) parts.push(`<div>was ${pitchName(note.originalPitch)}</div>`);
+    if (note.removedBy) parts.push(`<div>Removed: <span class="tag">${note.removedBy}</span></div>`);
+    if (a) {
+      parts.push(`<div><span class="tag ${a.label}">${a.label}</span> p(lead) ${a.pLead.toFixed(2)} · confidence ${a.confidence.toFixed(2)}${a.source === 'user' ? ' · set by you' : ''}</div>`);
+      parts.push(`<div class="hint">${FEATURE_KEYS.map((k) => `${k} ${a.features[k].toFixed(2)}`).join(' · ')}</div>`);
+    }
+    parts.push(`<div class="hint">velocity ${note.velocity}${note.originalPitch !== undefined ? ` · was ${pitchName(note.originalPitch)}` : ''}</div>`);
+    const tags = [...(note.flags ?? []), ...(a?.reasons ?? [])];
+    if (note.synthesized) tags.push('synthesized' as never);
     if (tags.length) parts.push(`<div>${tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>`);
+    if (!note.removedBy) parts.push('<div class="hint">Click to move it to the other part.</div>');
     return parts.join('');
+  }
+
+  private noteClick(e: MouseEvent) {
+    const hit = this.noteAt(e);
+    const menu = $('#note-menu', document.body);
+    if (!hit || !this.result) {
+      menu.hidden = true;
+      return;
+    }
+    const n = hit.note;
+    if (n.removedBy) {
+      menu.innerHTML = `<div class="t-title">${pitchName(n.pitch)} (removed: ${n.removedBy})</div><button class="btn small" data-act="restore">Restore this note</button>`;
+    } else {
+      const a = this.result.separation.assignments[n.id];
+      const other: PartLabel = a?.label === 'lead' ? 'rhythm' : 'lead';
+      menu.innerHTML = `<div class="t-title">${pitchName(n.pitch)} · ${a?.label ?? ''}</div>
+        <button class="btn small" data-act="note">Move note to ${other}</button>
+        ${a?.streamId ? `<button class="btn small" data-act="stream">Move its whole line to ${other}</button>` : ''}
+        ${a?.source === 'user' ? '<button class="btn small" data-act="auto">Undo my change</button>' : ''}`;
+      menu.dataset.other = other;
+    }
+    menu.hidden = false;
+    menu.style.left = `${Math.min(e.clientX + 8, window.innerWidth - 240)}px`;
+    menu.style.top = `${Math.min(e.clientY + 8, window.innerHeight - 140)}px`;
+    menu.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
+      b.addEventListener('click', () => {
+        menu.hidden = true;
+        this.noteAction(n, b.dataset.act!, menu.dataset.other as PartLabel);
+      }),
+    );
+  }
+
+  private noteAction(n: Note, act: string, other: PartLabel) {
+    const r = this.result!;
+    if (act === 'restore') {
+      this.settings.restored.push(n.id);
+    } else if (act === 'auto') {
+      delete this.settings.corrections[n.id];
+    } else {
+      const a = r.separation.assignments[n.id];
+      const ids = act === 'stream' && a?.streamId ? r.separation.streams.find((s) => s.id === a.streamId)?.noteIds ?? [n.id] : [n.id];
+      for (const id of ids) this.settings.corrections[id] = other;
+      const bar = r.bars.findIndex((b) => b.startTick <= n.onsetTicks && b.endTick > n.onsetTicks);
+      this.onCorrections(ids, 'note', [bar, bar]);
+    }
+    this.analyse();
   }
 
   private hover(e: MouseEvent) {
