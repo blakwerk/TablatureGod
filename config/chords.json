@@ -1,0 +1,8 @@
+{
+  "changePenalty": 0.35,
+  "bassBonus": 0.15,
+  "highRegisterPitch": 67,
+  "highRegisterWeight": 0.5,
+  "emissionScale": 4,
+  "qualityPrior": { "maj": 0, "min": 0, "5": 0, "7": -0.04, "maj7": -0.05, "min7": -0.05, "sus2": -0.06, "sus4": -0.06, "dim": -0.08 }
+}

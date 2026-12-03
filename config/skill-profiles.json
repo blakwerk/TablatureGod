@@ -1,0 +1,22 @@
+{
+  "profiles": {
+    "beginner": { "maxFretSpan": 4, "maxAttacksPerSec": 5, "minShiftMsPerFret": 120, "maxStrumsPerSec": 4, "fingers": 4 },
+    "intermediate": { "maxFretSpan": 4, "maxAttacksPerSec": 8, "minShiftMsPerFret": 80, "maxStrumsPerSec": 6, "fingers": 4 },
+    "advanced": { "maxFretSpan": 5, "maxAttacksPerSec": 10, "minShiftMsPerFret": 50, "maxStrumsPerSec": 8, "fingers": 4 }
+  },
+  "presets": {
+    "full": { "profile": "advanced", "rules": [], "voiceLimit": null, "downbeatEmphasis": false },
+    "playable": {
+      "profile": "intermediate",
+      "rules": ["ornaments", "offbeatPickups", "voicing", "passingTones", "octaveTransposition"],
+      "voiceLimit": null,
+      "downbeatEmphasis": false
+    },
+    "bareBones": {
+      "profile": "beginner",
+      "rules": ["ornaments", "offbeatPickups", "voicing", "passingTones", "octaveTransposition"],
+      "voiceLimit": 3,
+      "downbeatEmphasis": true
+    }
+  }
+}

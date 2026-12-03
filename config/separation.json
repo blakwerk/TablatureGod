@@ -1,0 +1,23 @@
+{
+  "polyphonyWindowBeats": 0.5,
+  "polyphonyMax": 5,
+  "articulationLongBeats": 2,
+  "continuityFullLength": 8,
+  "streams": {
+    "maxInterval": 4,
+    "maxGapBeats": 1,
+    "hysteresisBeats": 1,
+    "smoothingBeats": 1,
+    "streamBlend": 0.7,
+    "chordEventMin": 3,
+    "strongStream": 0.75
+  },
+  "powerChordMaxPitch": 62,
+  "lowConfidenceThreshold": 0.4,
+  "sections": {
+    "kernelBars": 4,
+    "noveltyThreshold": 0.25,
+    "minSectionBars": 2,
+    "fallbackBars": 4
+  }
+}

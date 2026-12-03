@@ -1,0 +1,10 @@
+{
+  "minDurationBeats": 0.125,
+  "velocityFloor": 0,
+  "runMinNotes": 4,
+  "runMaxNoteBeats": 0.25,
+  "pickupMaxBeats": 0.5,
+  "passingToneMaxBeats": 0.5,
+  "transposeAboveFret": 12,
+  "maxPasses": 12
+}

@@ -1,0 +1,56 @@
+# Decisions log
+
+Decisions made while building Tab Forge, in addition to the roadmap's own decisions table (D1 to D8).
+Each entry says what was decided and why. Newest entries are appended at the end of each section.
+
+## Project setup
+
+| # | Decision | Why |
+|---|----------|-----|
+| B1 | The app lives at the repository root, not in a `tab-forge/` subfolder. | The repository is dedicated to this app; a subfolder adds nothing and complicates the Pages build. |
+| B2 | Deployed as a static site on GitHub Pages via `.github/workflows/pages.yml` (push to `main`). The workflow sets Vite's `base` to `/<repo name>/`; local builds use a relative base (`./`). | The owner wants to publish it from GitHub Pages. Everything is client-side, so a static build is sufficient. |
+| B3 | No UI framework. The UI is plain TypeScript and DOM. | Keeps the dependency list short (rule 6) and the bundle small; the UI is a single screen. |
+| B4 | All tunable numbers live in `config/*.json`. Besides the files named in the roadmap we added `separation.json` (stream, section and confidence parameters), `chords.json`, `key.json`, `fingering.json` and `simplify.json`. `separation-weights.json` holds only the weights and bias, so the tuning script can propose a replacement for exactly that file. | Rule 3. |
+| B5 | Owner task S3 (Suno rhythm-only / lead-only pairs) is **deferred**: no Suno MIDI is available yet. All tests and benchmarks use synthetic fixtures. A synthetic stand-in pair (`tests/fixtures/pairs/synthetic-pop-g-major`) exercises the merge script. When real pairs arrive, drop them into `tests/fixtures/pairs/<name>/` and run `npx tsx scripts/merge-labelled-pair.ts`. | Owner instruction (2026-12-03). |
+| B6 | One feature branch with commits per milestone; milestone progress is reported in the pull request. | Single working branch available to the build agent. |
+
+## Spike S1: rendering and playback
+
+**Result: alphaTab works; we generate alphaTex text** (not the score model API).
+
+- A two-track alphaTex document (rhythm with a chord name, lead) renders as tablature and plays with a moving cursor in Chromium, using the locally bundled SONiVOX soundfont. Verified with a Playwright script (player position advances after `play()`).
+- alphaTex is plain text, so the renderer (`src/render/alphatex.ts`) is a **pure** function that can be unit-tested in Node by parsing its output with `alphaTab.importer.ScoreLoader.loadAlphaTex` and checking the resulting score model. The score-model API would need many internal object constructions and is harder to test.
+- Facts confirmed by the spike (alphaTab 1.9.0):
+  - alphaTex string 1 is the highest-pitched string; `\tuning` lists strings high to low.
+  - With `\capo N`, played pitch = open string + capo + written fret. We therefore write frets **relative to the capo** (standard tab convention) while the internal model keeps absolute frets (`pitch = tuning[s] + fret`, `fret >= capo`).
+  - Ties (`-.string`), ghost notes (`{g}`), chord names without diagrams (`{ch "Am"}`), triplets (`{tu 3}`), tempo changes as beat effects (`{tempo 140}`) and per-bar time-signature changes (`\ts (3 4)`) all parse correctly.
+  - A beat has a single duration, so notes in one beat share a length. Tab shows attacks; a note that rings longer than the gap to the next event is shown with the gap's length. Raw durations are kept in the model.
+
+## Spike S2: licenses and capabilities
+
+All dependencies are free for this use. The project license is GPL-3.0 (from the repository's `LICENSE`).
+
+| Dependency | Version | License | Use | Notes |
+|------------|---------|---------|-----|-------|
+| `@coderline/alphatab` | 1.9.0 | MPL-2.0 | Rendering, playback, Guitar Pro 7 export | MPL-2.0 is file-level copyleft and compatible with GPL-3.0 when used unmodified as a library. Capabilities verified: renders tab and notation, plays with cursor, imports Guitar Pro 3-7 / MusicXML / alphaTex, **exports Guitar Pro 7 (`Gp7Exporter`)**, so the optional `.gp` export is allowed. |
+| `@coderline/alphatab-vite` | 1.9.0 | MPL-2.0 (dev) | Vite plugin: bundles alphaTab's worker/worklet, copies fonts and soundfont | |
+| Bravura font (bundled with alphaTab) | | SIL OFL 1.1 | Music glyphs | |
+| SONiVOX soundfont (bundled with alphaTab) | | Apache-2.0 | Offline playback | Served from our own build output, so playback works offline. |
+| `midi-file` | 1.2.4 | MIT | MIDI parsing and writing | **Chosen instead of `@tonejs/midi`** (MIT, the roadmap's candidate). `@tonejs/midi` hides raw note-on/note-off pairing, and the roadmap requires explicit handling of running notes, same-pitch overlaps and zero-length notes. `midi-file` is the low-level library `@tonejs/midi` itself uses. |
+| `ml-matrix` | 6.15.1 | MIT | SVD for the experimental denoise filter | |
+| `vite` | 7.3.8 | MIT (dev) | Build | |
+| `vitest` | 3.2.7 | MIT (dev) | Unit tests | |
+| `@playwright/test` | 1.63.0 | Apache-2.0 (dev) | End-to-end tests | |
+| `typescript` | 5.9 | Apache-2.0 (dev) | | |
+| `tsx` | 4 | MIT (dev) | Running scripts | |
+| `fake-indexeddb` | 6 | Apache-2.0 (dev) | IndexedDB in unit tests | |
+
+Export writers: plain-text ASCII tab and MusicXML are written by our own code; PDF uses the browser's print dialog; Guitar Pro uses alphaTab's `Gp7Exporter`.
+
+## Module decisions
+
+| # | Decision | Why |
+|---|----------|-----|
+| A1 | Zero-length notes are kept in the model with `removedBy: 'zero_length'` rather than dropped. | "Nothing is deleted from the model." |
+| A2 | Overlapping same-pitch notes: a new note-on closes the open note of the same pitch and channel (re-attack). Note-offs close the oldest open note (FIFO). Running notes are closed at the track's last event. | Simplest unambiguous rule. |
+| A3 | Synthetic fixtures are written at four noise levels: `clean`, `low` (15 ms), `medium` (25 ms), `high` (40 ms jitter), with spurious notes, octave errors, dropped notes and velocity jitter scaled per level. Rhythm strums include a 6 ms-per-string spread, which is part of the "true" performance, not noise. | Section 7B. |

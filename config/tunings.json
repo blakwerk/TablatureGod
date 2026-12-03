@@ -1,0 +1,88 @@
+{
+  "presets": [
+    {
+      "id": "standard",
+      "name": "Standard (EADGBE)",
+      "tuning": [
+        40,
+        45,
+        50,
+        55,
+        59,
+        64
+      ]
+    },
+    {
+      "id": "dropD",
+      "name": "Drop D (DADGBE)",
+      "tuning": [
+        38,
+        45,
+        50,
+        55,
+        59,
+        64
+      ]
+    },
+    {
+      "id": "dadgad",
+      "name": "DADGAD",
+      "tuning": [
+        38,
+        45,
+        50,
+        55,
+        57,
+        62
+      ]
+    },
+    {
+      "id": "openG",
+      "name": "Open G (DGDGBD)",
+      "tuning": [
+        38,
+        43,
+        50,
+        55,
+        59,
+        62
+      ]
+    },
+    {
+      "id": "halfDown",
+      "name": "Half-step down (Eb)",
+      "tuning": [
+        39,
+        44,
+        49,
+        54,
+        58,
+        63
+      ]
+    },
+    {
+      "id": "standard7",
+      "name": "7-string standard (BEADGBE)",
+      "tuning": [
+        35,
+        40,
+        45,
+        50,
+        55,
+        59,
+        64
+      ]
+    },
+    {
+      "id": "bass4",
+      "name": "4-string bass (EADG)",
+      "tuning": [
+        28,
+        33,
+        38,
+        43
+      ]
+    }
+  ],
+  "default": "standard"
+}

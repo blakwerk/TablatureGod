@@ -1,0 +1,15 @@
+{
+  "candidatesPerEvent": 50,
+  "maxAssignmentsPerEvent": 4000,
+  "weights": {
+    "positionShift": 1.0,
+    "stringJump": 0.3,
+    "span": 0.6,
+    "spanSteepness": 3.0,
+    "highFret": 0.25,
+    "highFretFrom": 12,
+    "openStringBonus": 0.3,
+    "shapeBonus": 2.0,
+    "lowPositionPreference": 0.05
+  }
+}

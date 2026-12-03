@@ -1,0 +1,2725 @@
+{
+ "ppq": 480,
+ "notes": [
+  {
+   "onsetTicks": 0,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 0,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 245,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 248,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 255,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 257,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 266,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 713,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 722,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 728,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 736,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 747,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 753,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1201,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1210,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1210,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1221,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1227,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1230,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1439,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1452,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1453,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1456,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1462,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1466,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1673,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1679,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1683,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1695,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1701,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1705,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1919,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1923,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1928,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 1941,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2160,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2172,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2181,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2182,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2631,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2641,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2642,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 2656,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3119,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3127,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3136,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3139,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3362,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3364,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3368,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3378,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3597,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3602,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3606,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3611,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3828,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3841,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3842,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3844,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3856,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 3873,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4078,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4084,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4087,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4091,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4093,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4116,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4555,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4570,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4572,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4577,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4578,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 4579,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5035,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5039,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5041,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5049,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5055,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5069,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5283,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5289,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5294,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5294,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5299,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5304,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5517,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5520,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5524,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5534,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5540,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5549,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5760,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5765,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5778,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5779,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 5783,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6007,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6008,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6016,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6020,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6022,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6486,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6490,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6491,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6496,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6503,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6952,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6967,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6974,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6977,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 6984,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7205,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7206,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7211,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7212,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7223,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7431,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7445,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7458,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7461,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7461,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7690,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7691,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7691,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 7695,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7695,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7696,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7707,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7915,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7920,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7933,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7937,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7945,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 7948,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8399,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8400,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 8401,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8404,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8424,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8424,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8434,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8644,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 8876,
+   "pitch": 71,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 8879,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8880,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8892,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8893,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8895,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 8911,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9117,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9119,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 9122,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9135,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9136,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9146,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9152,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9354,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9355,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9360,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9365,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9376,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9384,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9604,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9608,
+   "pitch": 78,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 9609,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9610,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9612,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9829,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9837,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9847,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 9862,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10081,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 10320,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10326,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10328,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10334,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10790,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10799,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 10804,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10814,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 10817,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11033,
+   "pitch": 78,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 11034,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11036,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11044,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11045,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11284,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11288,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11288,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11290,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11518,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11530,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 11537,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11540,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11541,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11553,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11763,
+   "pitch": 78,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 11764,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11772,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11774,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11775,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11781,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 11781,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12010,
+   "pitch": 79,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 12233,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12241,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12250,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12259,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12261,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12272,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12492,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 12721,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12723,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12724,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12738,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12738,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12739,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12958,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12959,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12969,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12970,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12971,
+   "pitch": 79,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 12973,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 12975,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13196,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13205,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13213,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13219,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13222,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13222,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13428,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 13446,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13453,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13454,
+   "pitch": 76,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13457,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13459,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13673,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13677,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13683,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13701,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 13706,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14161,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14166,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14168,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14176,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14177,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14410,
+   "pitch": 72,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 14633,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14637,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14646,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14660,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14662,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14878,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 14884,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14886,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14889,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14898,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 14908,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15114,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15130,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15133,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15136,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15145,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15371,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15376,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15380,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15380,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15390,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15588,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15603,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15608,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15614,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15615,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15617,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 15845,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 16075,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16086,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16087,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16095,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16095,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16104,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16319,
+   "pitch": 71,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 16556,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16571,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16575,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16576,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16576,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16591,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16797,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16797,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16808,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16814,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16815,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 16822,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17030,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17050,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17052,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17052,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17053,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17061,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17273,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 17278,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17281,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17290,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17302,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17526,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17527,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17532,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17536,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 17999,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18002,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18012,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18023,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18245,
+   "pitch": 78,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 18484,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18490,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18491,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18492,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18713,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18714,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18730,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18731,
+   "pitch": 81,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 18741,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18960,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18962,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 18982,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19190,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19195,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19201,
+   "pitch": 83,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 19204,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19217,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19218,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19221,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19436,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19443,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19446,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19452,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19454,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19467,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19682,
+   "pitch": 79,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 19923,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19924,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19928,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19931,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19935,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 19942,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20404,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20409,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20418,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20418,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20418,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20423,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20633,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20641,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20642,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20647,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20652,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20674,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20870,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20883,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20884,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20897,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20897,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 20909,
+   "pitch": 40,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21116,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21122,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21122,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 21129,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21134,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21139,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21362,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21363,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21365,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 21369,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21371,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21372,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21606,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 21831,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21854,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21859,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21861,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 21865,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22082,
+   "pitch": 72,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 22325,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22325,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 22326,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22327,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22327,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22338,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22562,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22567,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22567,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 22572,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22579,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22580,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22803,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22803,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 22820,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23031,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23045,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23047,
+   "pitch": 79,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 23053,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23054,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23055,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23278,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23284,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23300,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23300,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23302,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23522,
+   "pitch": 72,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 23528,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 23764,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23769,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23771,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23773,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 23775,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24244,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24249,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24251,
+   "pitch": 72,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 24256,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24257,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24481,
+   "pitch": 76,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 24487,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24495,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24497,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24498,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24500,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24710,
+   "pitch": 64,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24718,
+   "pitch": 60,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24721,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24742,
+   "pitch": 48,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24745,
+   "pitch": 52,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24955,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24955,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24964,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 24967,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25194,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25195,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25207,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25218,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25442,
+   "pitch": 78,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 25669,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25688,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 25694,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25695,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25695,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 25913,
+   "pitch": 78,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 26155,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26155,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26168,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26178,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26391,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26397,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 26413,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26413,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26417,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26649,
+   "pitch": 66,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26654,
+   "pitch": 62,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26655,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26656,
+   "pitch": 57,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26882,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26882,
+   "pitch": 71,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 26890,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26893,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26895,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26896,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 26913,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27124,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27126,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27136,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27139,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27140,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27142,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27596,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27598,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27604,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27606,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27607,
+   "pitch": 74,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 27625,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27629,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 27832,
+   "pitch": 71,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 28074,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28087,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28088,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28095,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28096,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28101,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28312,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28313,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28327,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28329,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28335,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28338,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28562,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28565,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28573,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28576,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28576,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28582,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28789,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28792,
+   "pitch": 67,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 28800,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28805,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28811,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28826,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 28835,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29045,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29046,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29046,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29053,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29058,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29069,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29290,
+   "pitch": 71,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 29518,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29523,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29527,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29535,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29536,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29541,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 29766,
+   "pitch": 67,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 30009,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30010,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30010,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30011,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30028,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30036,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30231,
+   "pitch": 71,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 30238,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30245,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30248,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30255,
+   "pitch": 47,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30255,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30258,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30475,
+   "pitch": 69,
+   "label": "lead"
+  },
+  {
+   "onsetTicks": 30478,
+   "pitch": 59,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30481,
+   "pitch": 67,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30494,
+   "pitch": 55,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30499,
+   "pitch": 43,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30503,
+   "pitch": 50,
+   "label": "rhythm"
+  },
+  {
+   "onsetTicks": 30506,
+   "pitch": 47,
+   "label": "rhythm"
+  }
+ ]
+}

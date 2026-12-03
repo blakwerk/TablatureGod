@@ -1,0 +1,27 @@
+{
+  "stage1": {
+    "minDuration": { "enabled": true, "noteValue": 32 },
+    "velocityFloor": { "enabled": true, "value": 20 },
+    "outOfRange": { "enabled": true, "octaveFold": true },
+    "mergeDuplicates": { "enabled": true, "windowMs": 30 }
+  },
+  "stage2": {
+    "selfSimilarity": {
+      "enabled": false,
+      "barSimilarityThreshold": 0.6,
+      "minRepeats": 2,
+      "minorityFraction": 0.34,
+      "lowVelocity": 64,
+      "shortBeats": 0.25
+    },
+    "svd": {
+      "enabled": false,
+      "energy": 0.9,
+      "minK": 2,
+      "maxK": 8,
+      "tau": 0.15,
+      "applyToLead": false,
+      "protectStreamBeats": 2
+    }
+  }
+}

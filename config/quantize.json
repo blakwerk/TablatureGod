@@ -1,0 +1,6 @@
+{
+  "clusterWindowMs": 50,
+  "grids": ["1/16", "1/8T"],
+  "tripletBias": 0.8,
+  "minEventsForTripletBar": 3
+}
