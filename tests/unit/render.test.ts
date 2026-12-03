@@ -121,3 +121,25 @@ describe('two-part rendering', () => {
     }
   });
 });
+
+describe('pitched (score) staff ties', () => {
+  it('writes ties that alphaTab accepts on a score staff', () => {
+    // A whole note starting on beat 3 crosses the barline, so the second bar opens with a tie.
+    const note = { id: 'n1', pitch: 64, onsetTicks: 960, durationTicks: 1920, velocity: 90 };
+    const bars = [
+      { index: 0, startTick: 0, endTick: 1920, numerator: 4, denominator: 4 },
+      { index: 1, startTick: 1920, endTick: 3840, numerator: 4, denominator: 4 },
+    ];
+    const out = buildAlphaTex({
+      ppq: 480,
+      bars: bars as never,
+      tempoMap: [{ tick: 0, bpm: 120 }] as never,
+      instrument: defaultSettings().instrument,
+      tracks: [{ name: 'Original', kind: 'score', notes: [note as never] }],
+    });
+    expect(out.tex).not.toMatch(/(^|[\s(])-[.\s)]/m);
+    const score = load(out.tex);
+    const beats = score.tracks[0].staves[0].bars[1].voices[0].beats;
+    expect(beats[0].notes[0].isTieDestination).toBe(true);
+  });
+});

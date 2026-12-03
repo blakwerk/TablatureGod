@@ -43,6 +43,7 @@ export class App {
     this.root.innerHTML = this.shell();
     this.player = new TabPlayer($('#score', root), $('#score-scroll', root), {
       onRendered: () => this.afterRender(),
+      onError: (msg) => toast(`Could not draw the tab: ${msg}`),
       onReady: () => this.updatePlayerBar(),
       onState: (p) => {
         this.playing = p;
