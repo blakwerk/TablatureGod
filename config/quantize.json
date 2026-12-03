@@ -1,6 +1,8 @@
 {
   "clusterWindowMs": 50,
+  "maxClusterSpanWindows": 2,
   "grids": ["1/16", "1/8T"],
   "tripletBias": 0.8,
+  "gridSwitchPenaltyBeats": 0.25,
   "minEventsForTripletBar": 3
 }
