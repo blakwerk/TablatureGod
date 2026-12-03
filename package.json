@@ -26,6 +26,7 @@
     "@coderline/alphatab-vite": "^1.9.0",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.7",
+    "axe-core": "^4.10.3",
     "fake-indexeddb": "^6.2.8",
     "tsx": "^4.23.15",
     "typescript": "5.9",

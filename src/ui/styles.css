@@ -126,6 +126,48 @@ input {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+  align-items: center;
+}
+.menu {
+  position: relative;
+}
+.menu > summary {
+  list-style: none;
+}
+.menu > summary::-webkit-details-marker {
+  display: none;
+}
+.menu-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 26;
+  display: grid;
+  gap: 4px;
+  min-width: 260px;
+  padding: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+.menu-list .btn {
+  justify-content: flex-start;
+  text-align: left;
+}
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -40px;
+  z-index: 50;
+  padding: 6px 10px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+.skip-link:focus {
+  top: 8px;
 }
 
 .btn {
@@ -274,6 +316,7 @@ input[type='text'] {
 .chip {
   border: 1px solid var(--border);
   background: var(--surface);
+  color: var(--text);
   border-radius: 999px;
   padding: 3px 10px;
   cursor: pointer;
@@ -287,6 +330,9 @@ input[type='text'] {
   color: var(--muted);
   font-size: 11px;
   margin-left: 4px;
+}
+.chip[aria-pressed='true'] .score {
+  color: var(--text);
 }
 
 /* ---- summary strip ---- */
@@ -617,7 +663,7 @@ dialog h2 {
   .sidebar {
     border-right: 0;
     border-bottom: 1px solid var(--border);
-    max-height: 40vh;
+    max-height: 36vh;
   }
   .score-scroll {
     padding: 8px;
@@ -632,7 +678,11 @@ dialog h2 {
   .sidebar,
   .playerbar,
   .strip,
-  .overlay {
+  .overlay,
+  .tooltip,
+  .toast,
+  .note-menu,
+  .busy {
     display: none !important;
   }
   .app,

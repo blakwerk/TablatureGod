@@ -10,7 +10,8 @@ import type { Note, NoteModel, PartLabel, FretPosition } from '../types';
 import { fretOptions } from '../fingering/fingering';
 import type { PlaybackMode } from '../playback/player';
 import { FEATURE_KEYS } from '../types';
-import { $, esc, fmtTime, toast } from './dom';
+import { $, downloadBlob, esc, fmtTime, toast } from './dom';
+import { asciiExport, baseName, gpExport, musicXmlExport, type ExportKind } from './exports';
 import { FeedbackController } from './feedback';
 import { songHash } from '../feedback/records';
 
@@ -62,6 +63,7 @@ export class App {
   private shell(): string {
     return `
 <div class="app">
+  <a class="skip-link" href="#score-scroll">Skip to the tab</a>
   <header class="topbar">
     <div class="brand"><span class="brand-mark" aria-hidden="true">♪</span>Tab Forge</div>
     <div class="file-name" id="file-name">No file loaded</div>
@@ -69,13 +71,22 @@ export class App {
       <label class="btn primary" for="file-input">Open MIDI</label>
       <input id="file-input" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden />
       <select id="sample-select" aria-label="Load a sample song"><option value="">Samples…</option></select>
+      <details class="menu" id="export-menu" hidden>
+        <summary class="btn" aria-haspopup="menu">Export</summary>
+        <div class="menu-list" role="menu">
+          <button class="btn small" role="menuitem" data-export="ascii">Text tab (.txt)</button>
+          <button class="btn small" role="menuitem" data-export="musicxml">MusicXML for MuseScore (.musicxml)</button>
+          <button class="btn small" role="menuitem" data-export="gp">Guitar Pro 7 (.gp)</button>
+          <button class="btn small" role="menuitem" data-export="print">Print or save as PDF</button>
+        </div>
+      </details>
     </div>
   </header>
   <div class="layout">
     <aside class="sidebar" id="sidebar" aria-label="Settings"></aside>
     <main class="main">
       <div class="strip" id="strip" hidden></div>
-      <div class="score-scroll" id="score-scroll">
+      <div class="score-scroll" id="score-scroll" role="region" aria-label="Tab and playback" tabindex="0">
         <div class="empty" id="empty">
           <h1>Turn MIDI guitar into tab</h1>
           <p>Open a MIDI file (for example, a Suno stem converted to MIDI) or drop it anywhere on this page. Tab Forge cleans it up, places it on the fretboard and plays it back.</p>
@@ -176,6 +187,16 @@ export class App {
         this.applyMode();
       }),
     );
+    const menu = $('#export-menu', this.root) as HTMLDetailsElement;
+    menu.querySelectorAll<HTMLButtonElement>('[data-export]').forEach((b) =>
+      b.addEventListener('click', () => {
+        menu.open = false;
+        this.exportAs(b.dataset.export as ExportKind);
+      }),
+    );
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
     const score = $('#score', this.root);
     score.addEventListener('click', (e) => this.noteClick(e));
     document.addEventListener('click', (e) => {
@@ -267,6 +288,7 @@ export class App {
       this.renderSidebar();
       this.renderStrip();
       this.renderScore();
+      $('#export-menu', this.root).hidden = false;
       void this.feedback.saveSession();
     } catch (e) {
       toast(`Analysis failed: ${e instanceof Error ? e.message : e}`);
@@ -915,6 +937,22 @@ export class App {
   }
   protected toAtTick(t: number): number {
     return (t * AT_PPQ) / (this.result?.ppq ?? 480);
+  }
+
+  /** Exports the current rhythm and lead parts. */
+  exportAs(kind: ExportKind) {
+    const r = this.result;
+    if (!r) return;
+    const base = baseName(this.fileName);
+    const title = base.replace(/[_-]+/g, ' ');
+    try {
+      if (kind === 'ascii') downloadBlob(asciiExport(r, this.settings, title), `${base}.txt`, 'text/plain');
+      else if (kind === 'musicxml') downloadBlob(musicXmlExport(r, this.settings, title), `${base}.musicxml`, 'application/vnd.recordare.musicxml+xml');
+      else if (kind === 'gp') downloadBlob(gpExport(r, this.settings, title) as BlobPart, `${base}.gp`, 'application/octet-stream');
+      else window.print();
+    } catch (e) {
+      toast(`Export failed: ${e instanceof Error ? e.message : e}`);
+    }
   }
 
   // test hooks
