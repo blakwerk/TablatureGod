@@ -6,6 +6,8 @@ export type PlaybackMode = 'both' | 'rhythm' | 'lead' | 'original';
 
 export interface PlayerCallbacks {
   onRendered?: () => void;
+  /** Fires once the bounds lookup (note and bar positions) is complete. */
+  onLayout?: () => void;
   onReady?: () => void;
   onState?: (playing: boolean) => void;
   onPosition?: (currentMs: number, endMs: number, tick: number) => void;
@@ -25,7 +27,7 @@ export class TabPlayer {
   constructor(element: HTMLElement, scrollElement: HTMLElement, cb: PlayerCallbacks = {}) {
     const base = import.meta.env.BASE_URL;
     this.api = new alphaTab.AlphaTabApi(element, {
-      core: { fontDirectory: `${base}font/`, engine: 'svg' },
+      core: { fontDirectory: `${base}font/`, engine: 'svg', includeNoteBounds: true },
       display: { layoutMode: 'Page', scale: 1.0, padding: [10, 10, 10, 10] },
       notation: { rhythmMode: 'ShowWithBars' },
       player: {
@@ -38,6 +40,7 @@ export class TabPlayer {
       },
     } as never);
     this.api.renderFinished.on(() => cb.onRendered?.());
+    this.api.postRenderFinished.on(() => cb.onLayout?.());
     this.api.error.on((e) => cb.onError?.(e instanceof Error ? e.message : String(e)));
     this.api.playerReady.on(() => {
       this.ready = true;

@@ -14,6 +14,22 @@ import { $, downloadBlob, esc, fmtTime, toast } from './dom';
 import { asciiExport, baseName, gpExport, musicXmlExport, type ExportKind } from './exports';
 import { FeedbackController } from './feedback';
 import { songHash } from '../feedback/records';
+import { chordOf, clickSelect, dragSet, dropTarget, hitNote, notesInBox, rectFromPoints, TRACK_LABEL, type NoteRect, type Rect, type StaffRect } from './selection';
+
+/** A press on the tab that Tab Forge handles itself instead of alphaTab. */
+interface Gesture {
+  kind: 'note' | 'box';
+  pointerId: number;
+  startX: number; // #score pixels
+  startY: number;
+  clientX: number;
+  clientY: number;
+  additive: boolean;
+  hit: NoteRect | null;
+  dragging: boolean;
+  target: StaffRect | null;
+  box: Rect | null;
+}
 
 interface Sample {
   file: string;
@@ -36,6 +52,13 @@ export class App {
   private mode: PlaybackMode = 'both';
   private showRemoved = false;
   private selection: { startBar: number; endBar: number } | null = null;
+  /** Noteheads and staff bars of the rhythm and lead tabs as last drawn, in #score pixels. */
+  private noteRects: NoteRect[] = [];
+  private staffRects: StaffRect[] = [];
+  /** Notes picked for moving (click, shift-click, double-click for a chord, shift-drag for a box). */
+  private picked = new Set<string>();
+  private gesture: Gesture | null = null;
+  private lastTap: { beatKey: string; time: number } | null = null;
   readonly feedback = new FeedbackController({ result: () => this.result, settings: () => this.settings, analyse: () => this.analyse() });
 
   constructor(root: HTMLElement) {
@@ -43,6 +66,10 @@ export class App {
     this.root.innerHTML = this.shell();
     this.player = new TabPlayer($('#score', root), $('#score-scroll', root), {
       onRendered: () => this.afterRender(),
+      onLayout: () => {
+        this.collectRects();
+        this.drawOverlay();
+      },
       onError: (msg) => toast(`Could not draw the tab: ${msg}`),
       onReady: () => this.updatePlayerBar(),
       onState: (p) => {
@@ -176,6 +203,7 @@ export class App {
       this.player.looping = on;
     });
     window.addEventListener('keydown', (e) => {
+      if (this.noteKey(e)) return;
       if (e.code === 'Space' && !(e.target instanceof HTMLInputElement) && !(e.target instanceof HTMLSelectElement) && !(e.target instanceof HTMLButtonElement) && this.player.isReady) {
         e.preventDefault();
         this.player.playPause();
@@ -199,10 +227,10 @@ export class App {
       if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
     });
     const score = $('#score', this.root);
-    score.addEventListener('click', (e) => this.noteClick(e));
+    this.bindNoteGestures();
     document.addEventListener('click', (e) => {
       const menu = $('#note-menu', document.body);
-      if (!menu.hidden && !menu.contains(e.target as Node) && !score.contains(e.target as Node)) menu.hidden = true;
+      if (!menu.hidden && !menu.contains(e.target as Node) && !$('#paper', this.root).contains(e.target as Node)) menu.hidden = true;
     });
     score.addEventListener('mousemove', (e) => this.hover(e));
     score.addEventListener('mouseleave', () => ($('#tooltip', document.body).style.display = 'none'));
@@ -246,6 +274,7 @@ export class App {
     this.model = selectTracks(parsed, tracks);
     this.settings.restored = [];
     this.settings.corrections = {};
+    this.picked.clear();
     $('#file-name', this.root).textContent = name;
     $('#empty', this.root).hidden = true;
     $('#paper', this.root).hidden = false;
@@ -286,6 +315,7 @@ export class App {
       if (!result) return;
       this.result = result;
       this.notesById = new Map(result.notes.map((n) => [n.id, n]));
+      for (const id of [...this.picked]) if (!this.notesById.get(id) || this.notesById.get(id)!.removedBy) this.picked.delete(id);
       this.renderSidebar();
       this.renderStrip();
       this.renderScore();
@@ -367,6 +397,7 @@ export class App {
   private afterRender() {
     this.updatePlayerBar();
     this.player.playOnly(this.mode === 'both' ? [0, 1] : this.mode === 'rhythm' ? [0] : this.mode === 'lead' ? [1] : [2]);
+    this.collectRects();
     this.drawOverlay();
   }
 
@@ -401,6 +432,16 @@ export class App {
         }
       }
     }
+    const box = (cls: string, rc: Rect, pad: number) => {
+      const d = document.createElement('div');
+      d.className = cls;
+      Object.assign(d.style, { left: `${rc.x - pad}px`, top: `${rc.y - pad}px`, width: `${rc.w + pad * 2}px`, height: `${rc.h + pad * 2}px` });
+      frag.appendChild(d);
+    };
+    for (const nr of this.noteRects) if (this.picked.has(nr.id)) box(`note-pick ${TRACK_LABEL[nr.track]}`, nr, 2);
+    const g = this.gesture;
+    if (g?.dragging && g.target) box(`drop-target ${TRACK_LABEL[g.target.track]}`, g.target, 0);
+    if (g?.kind === 'box' && g.box) box('marquee', g.box, 0);
     overlay.appendChild(frag);
   }
 
@@ -586,7 +627,7 @@ export class App {
               <label class="row">at or above <input id="re-min" type="text" value="" placeholder="any" style="width:64px" aria-label="Lowest pitch" /></label>
             </div>
             <div class="row"><button class="btn small" id="re-rhythm">Move to rhythm</button><button class="btn small" id="re-lead">Move to lead</button>${userCount ? '<button class="btn small" id="re-clear">Clear my changes</button>' : ''}</div>
-            <span class="hint">Tip: drag across bars in the tab to select them.</span>
+            <span class="hint">Tip: drag across bars in the tab to select them. To move notes directly, drag them from one staff to the other. Shift-click or shift-drag a box to pick several, double-click a note for its whole chord, then drag any picked note. With notes picked, press R or L to move them, Esc to clear.</span>
           </div>
           <label class="check"><input type="checkbox" id="show-removed" ${this.showRemoved ? 'checked' : ''}/> Show removed notes (ghosted)</label>
         </div>
@@ -863,36 +904,249 @@ export class App {
     const tags = [...(note.flags ?? []), ...(a?.reasons ?? [])];
     if (note.synthesized) tags.push('synthesized' as never);
     if (tags.length) parts.push(`<div>${tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>`);
-    if (!note.removedBy) parts.push('<div class="hint">Click to move it to the other part.</div>');
+    if (!note.removedBy) parts.push('<div class="hint">Click for options, or drag it to the other staff. Shift-click or shift-drag to pick several.</div>');
     return parts.join('');
   }
 
-  private noteClick(e: MouseEvent) {
-    const hit = this.noteAt(e);
-    const menu = $('#note-menu', document.body);
-    if (!hit || !this.result) {
-      menu.hidden = true;
-      return;
+  // ---------------------------------------------------------------- picking and dragging notes
+
+  /** Reads the drawn noteheads and staff bars of the rhythm and lead tabs from alphaTab's bounds lookup. */
+  private collectRects() {
+    this.noteRects = [];
+    this.staffRects = [];
+    const lookup = this.player.api.renderer.boundsLookup;
+    if (!lookup || !this.result) return;
+    for (const sys of lookup.staffSystems) {
+      for (const mb of sys.bars) {
+        for (const bb of mb.bars) {
+          const track = bb.bar.staff.track.index;
+          if (track > 1) continue;
+          const v = bb.realBounds;
+          this.staffRects.push({ track, bar: bb.bar.index, x: v.x, y: v.y, w: v.w, h: v.h });
+          for (const beatB of bb.beats) {
+            const beat = beatB.beat;
+            const ref = this.beats[track]?.[bb.bar.index]?.[beat.index];
+            if (!ref || !beatB.notes) continue;
+            const free = ref.noteIds.map((id) => this.notesById.get(id)).filter((n): n is Note => !!n);
+            for (const nb of beatB.notes) {
+              const i = free.findIndex((n) => n.pitch === nb.note.realValue);
+              const n = i >= 0 ? free.splice(i, 1)[0] : free.shift();
+              if (!n || n.removedBy) continue;
+              const h = nb.noteHeadBounds;
+              this.noteRects.push({ id: n.id, track, beatKey: `${track}:${bb.bar.index}:${beat.voice.index}:${beat.index}`, x: h.x, y: h.y, w: h.w, h: h.h });
+            }
+          }
+        }
+      }
     }
-    const n = hit.note;
+  }
+
+  private scorePoint(e: { clientX: number; clientY: number }): { x: number; y: number } {
+    const rect = $('#score', this.root).getBoundingClientRect();
+    return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+  }
+
+  /**
+   * Pointer handling on the paper, in the capture phase so it runs before alphaTab:
+   * a press on a note picks or drags notes; shift/ctrl/cmd + press on empty paper draws a selection box;
+   * any other press goes on to alphaTab (seek on click, bar range selection on drag).
+   */
+  private bindNoteGestures() {
+    const paper = $('#paper', this.root);
+    const scroller = $('#score-scroll', this.root);
+    const menu = () => $('#note-menu', document.body);
+    let swallowMouse = false;
+    // alphaTab listens to mouse events; keep them away from it while we own the press.
+    const guard = (e: MouseEvent) => {
+      if (swallowMouse) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+      }
+      if (e.type === 'mouseup') swallowMouse = false;
+    };
+    for (const t of ['mousedown', 'mousemove', 'mouseup']) paper.addEventListener(t, guard as EventListener, true);
+
+    paper.addEventListener(
+      'pointerdown',
+      (e) => {
+        swallowMouse = false;
+        if (e.button !== 0 || !this.result || this.mode === 'original') return;
+        const p = this.scorePoint(e);
+        const hit = hitNote(this.noteRects, p.x, p.y);
+        const additive = e.shiftKey || e.ctrlKey || e.metaKey;
+        if (!hit && !additive) {
+          // plain press on empty paper: let alphaTab seek / select bars, and drop the note pick
+          if (this.picked.size) {
+            this.picked.clear();
+            this.drawOverlay();
+          }
+          menu().hidden = true;
+          return;
+        }
+        if (!hit && !this.noteRects.length) return;
+        e.stopImmediatePropagation();
+        swallowMouse = true;
+        // touch: a tap picks a note, but leave scrolling to the browser unless the note is already picked
+        if (e.pointerType === 'touch' && hit && !this.picked.has(hit.id)) {
+          this.gesture = { kind: 'note', pointerId: e.pointerId, startX: p.x, startY: p.y, clientX: e.clientX, clientY: e.clientY, additive, hit, dragging: false, target: null, box: null };
+          return;
+        }
+        e.preventDefault();
+        paper.setPointerCapture?.(e.pointerId);
+        this.gesture = { kind: hit ? 'note' : 'box', pointerId: e.pointerId, startX: p.x, startY: p.y, clientX: e.clientX, clientY: e.clientY, additive, hit, dragging: false, target: null, box: null };
+      },
+      true,
+    );
+
+    paper.addEventListener(
+      'pointermove',
+      (e) => {
+        const g = this.gesture;
+        if (!g || e.pointerId !== g.pointerId) return;
+        const p = this.scorePoint(e);
+        g.clientX = e.clientX;
+        g.clientY = e.clientY;
+        if (!g.dragging && Math.hypot(p.x - g.startX, p.y - g.startY) < 5) return;
+        if (!g.dragging) {
+          g.dragging = true;
+          menu().hidden = true;
+          $('#tooltip', document.body).style.display = 'none';
+          if (g.kind === 'note' && g.hit) {
+            this.picked = dragSet(this.picked, [g.hit.id], g.additive);
+            paper.classList.add('dragging-notes');
+          }
+        }
+        // keep the drag going past the visible edge of the scroll area
+        const sr = scroller.getBoundingClientRect();
+        if (e.clientY < sr.top + 40) scroller.scrollTop -= 14;
+        else if (e.clientY > sr.bottom - 40) scroller.scrollTop += 14;
+        if (g.kind === 'box') {
+          g.box = rectFromPoints(g.startX, g.startY, p.x, p.y);
+        } else {
+          g.target = dropTarget(this.staffRects, p.x, p.y);
+          this.showDragLabel(e.clientX, e.clientY, g.target);
+        }
+        this.drawOverlay();
+      },
+      true,
+    );
+
+    const finish = (e: PointerEvent, cancelled: boolean) => {
+      const g = this.gesture;
+      if (!g || e.pointerId !== g.pointerId) return;
+      this.gesture = null;
+      paper.classList.remove('dragging-notes');
+      this.hideDragLabel();
+      paper.releasePointerCapture?.(e.pointerId);
+      if (cancelled) return this.drawOverlay();
+      if (g.kind === 'box') {
+        if (g.box) {
+          const ids = notesInBox(this.noteRects, g.box);
+          this.picked = new Set([...this.picked, ...ids]);
+          if (ids.length) toast(`${this.picked.size} note${this.picked.size === 1 ? '' : 's'} picked. Drag one to the other staff to move them.`);
+        }
+        return this.drawOverlay();
+      }
+      if (!g.hit) return;
+      if (g.dragging) {
+        this.drawOverlay();
+        if (!g.target) return;
+        const label = TRACK_LABEL[g.target.track];
+        const n = this.moveNotes([...this.picked], label);
+        toast(n ? `Moved ${n} note${n === 1 ? '' : 's'} to ${label}.` : `Already in ${label}.`);
+        return;
+      }
+      // a click: double-click picks the whole chord, otherwise pick (or toggle) the note
+      const now = performance.now();
+      const dbl = this.lastTap?.beatKey === g.hit.beatKey && now - this.lastTap.time < 400;
+      this.lastTap = dbl ? null : { beatKey: g.hit.beatKey, time: now };
+      const ids = dbl ? chordOf(this.noteRects, g.hit) : [g.hit.id];
+      this.picked = dbl && !g.additive ? new Set(ids) : clickSelect(this.picked, ids, g.additive);
+      this.drawOverlay();
+      if (!g.additive && this.picked.size) this.showMenu(this.notesById.get(g.hit.id)!, e.clientX, e.clientY);
+      else menu().hidden = true;
+    };
+    paper.addEventListener('pointerup', (e) => finish(e, false), true);
+    paper.addEventListener('pointercancel', (e) => finish(e, true), true);
+
+    // removed (ghosted) notes are not draggable; a click still offers to restore them
+    $('#score', this.root).addEventListener('click', (e) => {
+      const hit = this.noteAt(e);
+      if (hit?.note.removedBy) this.showMenu(hit.note, e.clientX, e.clientY);
+    });
+  }
+
+  /** Keyboard: R / L move the picked notes, Esc clears the pick. Returns true when it handled the key. */
+  private noteKey(e: KeyboardEvent): boolean {
+    const t = e.target;
+    if (t instanceof HTMLInputElement || t instanceof HTMLSelectElement || t instanceof HTMLTextAreaElement) return false;
+    if (!this.picked.size || e.ctrlKey || e.metaKey || e.altKey) return false;
+    if (e.key === 'Escape') {
+      this.picked.clear();
+      $('#note-menu', document.body).hidden = true;
+      this.drawOverlay();
+      return true;
+    }
+    const label: PartLabel | null = e.key === 'r' || e.key === 'R' ? 'rhythm' : e.key === 'l' || e.key === 'L' ? 'lead' : null;
+    if (!label) return false;
+    e.preventDefault();
+    const n = this.moveNotes([...this.picked], label);
+    toast(n ? `Moved ${n} note${n === 1 ? '' : 's'} to ${label}.` : `Already in ${label}.`);
+    return true;
+  }
+
+  private showDragLabel(clientX: number, clientY: number, target: StaffRect | null) {
+    let el = document.getElementById('drag-label');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'drag-label';
+      el.className = 'drag-label';
+      document.body.appendChild(el);
+    }
+    const n = this.picked.size;
+    const what = `${n} note${n === 1 ? '' : 's'}`;
+    el.textContent = target ? `Move ${what} to ${TRACK_LABEL[target.track]}` : `Drop ${what} on the Rhythm or Lead staff`;
+    el.style.display = 'block';
+    el.style.left = `${clientX + 14}px`;
+    el.style.top = `${clientY + 14}px`;
+  }
+
+  private hideDragLabel() {
+    const el = document.getElementById('drag-label');
+    if (el) el.style.display = 'none';
+  }
+
+  /** The options menu for a clicked note; for a live note it acts on everything picked. */
+  private showMenu(n: Note, clientX: number, clientY: number) {
+    const menu = $('#note-menu', document.body);
+    const r = this.result;
+    if (!r) return;
+    let other: PartLabel = 'lead';
     if (n.removedBy) {
       menu.innerHTML = `<div class="t-title">${pitchName(n.pitch)} (removed: ${n.removedBy})</div><button class="btn small" data-act="restore">Restore this note</button>`;
     } else {
-      const a = this.result.separation.assignments[n.id];
-      const other: PartLabel = a?.label === 'lead' ? 'rhythm' : 'lead';
-      menu.innerHTML = `<div class="t-title">${pitchName(n.pitch)} · ${a?.label ?? ''}</div>
-        <button class="btn small" data-act="note">Move note to ${other}</button>
-        ${a?.streamId ? `<button class="btn small" data-act="stream">Move its whole line to ${other}</button>` : ''}
-        ${a?.source === 'user' ? '<button class="btn small" data-act="auto">Undo my change</button>' : ''}`;
-      menu.dataset.other = other;
+      const a = r.separation.assignments[n.id];
+      other = a?.label === 'lead' ? 'rhythm' : 'lead';
+      const ids = this.picked.has(n.id) ? [...this.picked] : [n.id];
+      const many = ids.length > 1;
+      const chord = this.noteRects.find((x) => x.id === n.id);
+      const chordSize = chord ? chordOf(this.noteRects, chord).length : 1;
+      const anyUser = ids.some((id) => r.separation.assignments[id]?.source === 'user');
+      menu.innerHTML = `<div class="t-title">${many ? `${ids.length} notes picked` : `${pitchName(n.pitch)} · ${a?.label ?? ''}`}</div>
+        ${many ? '<button class="btn small" data-act="rhythm">Move picked notes to rhythm</button><button class="btn small" data-act="lead">Move picked notes to lead</button>' : `<button class="btn small" data-act="note">Move note to ${other}</button>`}
+        ${!many && chordSize > 1 ? `<button class="btn small" data-act="chord">Pick its whole chord (${chordSize} notes)</button>` : ''}
+        ${!many && a?.streamId ? `<button class="btn small" data-act="stream">Move its whole line to ${other}</button>` : ''}
+        ${anyUser ? `<button class="btn small" data-act="auto">Undo my change${many ? 's' : ''}</button>` : ''}
+        <div class="hint">Or drag ${many ? 'them' : 'it'} to the other staff.</div>`;
     }
     menu.hidden = false;
-    menu.style.left = `${Math.min(e.clientX + 8, window.innerWidth - 240)}px`;
-    menu.style.top = `${Math.min(e.clientY + 8, window.innerHeight - 140)}px`;
+    menu.style.left = `${Math.min(clientX + 8, window.innerWidth - 240)}px`;
+    menu.style.top = `${Math.min(clientY + 8, window.innerHeight - 180)}px`;
     menu.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
-      b.addEventListener('click', () => {
+      b.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         menu.hidden = true;
-        this.noteAction(n, b.dataset.act!, menu.dataset.other as PartLabel);
+        this.noteAction(n, b.dataset.act!, other);
       }),
     );
   }
@@ -901,24 +1155,53 @@ export class App {
     const r = this.result!;
     if (act === 'restore') {
       this.settings.restored.push(n.id);
+      this.analyse();
+    } else if (act === 'chord') {
+      const hit = this.noteRects.find((x) => x.id === n.id);
+      if (hit) this.picked = new Set(chordOf(this.noteRects, hit));
+      this.drawOverlay();
     } else if (act === 'auto') {
-      this.feedback.recordRevert([n.id]);
-      delete this.settings.corrections[n.id];
+      const ids = (this.picked.has(n.id) ? [...this.picked] : [n.id]).filter((id) => id in this.settings.corrections);
+      this.feedback.recordRevert(ids);
+      for (const id of ids) delete this.settings.corrections[id];
+      this.analyse();
+    } else if (act === 'rhythm' || act === 'lead') {
+      const moved = this.moveNotes([...this.picked], act);
+      toast(moved ? `Moved ${moved} note${moved === 1 ? '' : 's'} to ${act}.` : `Already in ${act}.`);
     } else {
       const a = r.separation.assignments[n.id];
       const ids = act === 'stream' && a?.streamId ? r.separation.streams.find((s) => s.id === a.streamId)?.noteIds ?? [n.id] : [n.id];
-      for (const id of ids) this.settings.corrections[id] = other;
-      const bar = r.bars.findIndex((b) => b.startTick <= n.onsetTicks && b.endTick > n.onsetTicks);
-      this.feedback.recordCorrections(
-        ids.map((id) => ({ noteId: id, label: other })),
-        [bar, bar],
-      );
+      this.moveNotes(ids, other);
     }
+  }
+
+  /** Moves notes to a part as user corrections and re-runs the analysis. Returns how many changed part. */
+  moveNotes(ids: string[], label: PartLabel): number {
+    const r = this.result;
+    if (!r) return 0;
+    const changed: { noteId: string; label: PartLabel }[] = [];
+    const bars: number[] = [];
+    for (const id of new Set(ids)) {
+      const n = this.notesById.get(id);
+      if (!n || n.removedBy) continue;
+      if (r.separation.assignments[id]?.label === label) continue;
+      this.settings.corrections[id] = label;
+      changed.push({ noteId: id, label });
+      bars.push(r.bars.findIndex((b) => b.startTick <= n.onsetTicks && b.endTick > n.onsetTicks));
+    }
+    if (!changed.length) return 0;
+    this.feedback.recordCorrections(changed, [Math.min(...bars), Math.max(...bars)]);
     this.analyse();
+    return changed.length;
   }
 
   private hover(e: MouseEvent) {
     const tip = $('#tooltip', document.body);
+    if (!this.gesture) {
+      const p = this.scorePoint(e);
+      $('#paper', this.root).style.cursor = hitNote(this.noteRects, p.x, p.y) ? 'grab' : '';
+    }
+    if (this.gesture?.dragging) return;
     const hit = this.noteAt(e);
     if (!hit) {
       tip.style.display = 'none';
@@ -958,6 +1241,6 @@ export class App {
 
   // test hooks
   get state() {
-    return { result: this.result, settings: this.settings, fileName: this.fileName, parsed: this.parsed };
+    return { result: this.result, settings: this.settings, fileName: this.fileName, parsed: this.parsed, noteRects: this.noteRects, staffRects: this.staffRects, picked: [...this.picked] };
   }
 }
