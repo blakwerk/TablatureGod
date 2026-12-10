@@ -716,3 +716,45 @@ dialog h2 {
 .note-menu .t-title {
   font-weight: 700;
 }
+
+/* ---- picking and dragging notes between parts ---- */
+.overlay .note-pick {
+  position: absolute;
+  border-radius: 4px;
+  background: rgba(180, 68, 31, 0.22);
+  outline: 2px solid var(--accent);
+}
+.overlay .drop-target {
+  position: absolute;
+  border-radius: 4px;
+  background: rgba(180, 68, 31, 0.1);
+  outline: 2px dashed var(--accent);
+}
+.overlay .marquee {
+  position: absolute;
+  border: 1px dashed var(--accent);
+  background: rgba(180, 68, 31, 0.08);
+}
+.paper.dragging-notes,
+.paper.dragging-notes * {
+  cursor: grabbing !important;
+  user-select: none;
+}
+.drag-label {
+  position: fixed;
+  z-index: 30;
+  display: none;
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  box-shadow: var(--shadow);
+}
+@media print {
+  .overlay .note-pick,
+  .drag-label {
+    display: none !important;
+  }
+}
